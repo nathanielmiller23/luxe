@@ -4,14 +4,14 @@ A restrained communication workspace powered by **Typelex**, a deterministic and
 
 Typelex runs in your browser and is rule-based: every reading shows the words it came from, and anything it can't read with confidence is left unlabelled rather than guessed.
 
-![Luxe Chat in Luxe Classic with Comic faces: a nine-message release-night conversation, and the analysis panel open on a message where another speaker's quoted anger is excluded](docs/images/readme/luxe-classic.png)
+![Luxe Chat in Luxe Classic with Comic faces: a nine-message release-night conversation, and the analysis panel open on a message where another speaker's quoted anger is excluded](luxe-classic.png)
 
 The demo conversation exercises the engine: joy from a reviewed cue ("relieved"), a reading withheld because "not" negates "happy", anger, sadness, fear while another speaker's quoted "furious" is excluded (open in the analysis panel above), surprise, no reading for the conventional "Happy to help", strong joy from "thrilled" plus "!!!", and affection. Each reading picks a [Comic Chat face](docs/design/COMIC_FACES.md).
 
 <details>
 <summary>The same conversation in Luxe Quiet</summary>
 
-![Luxe Chat in Luxe Quiet with Comic faces](docs/images/readme/luxe-quiet.png)
+![Luxe Chat in Luxe Quiet with Comic faces](luxe-quiet.png)
 
 </details>
 
