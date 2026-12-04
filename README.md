@@ -4,6 +4,15 @@ A restrained communication workspace powered by **Typelex**, a deterministic and
 
 Typelex runs in your browser and is rule-based: every reading shows the words it came from, and anything it can't read with confidence is left unlabelled rather than guessed.
 
+Inspired by [Microsoft Comic Chat](https://github.com/microsoft/comic-chat)
+
+> Microsoft Comic Chat is a Microsoft-developed Internet Relay Chat (IRC) chat client released in 1996 that rendered conversations as automatically generated comic strips. Instead of plain text, users communicated through cartoon avatars with messages displayed in speech bubbles inside dynamically composed comic panels. The application used an expert system to determine character placement, gestures, facial expressions, balloon shape, and panel layout in real time. It shipped as part of Internet Explorer 3.0 and was later bundled with Windows 98 and MSN before being discontinued in the early 2000s.
+
+The first thing that led me to work on a chat application was my fond memory of Ryogho Narita's hit series, [Durarara!!](https://en.wikipedia.org/wiki/Durarara!!) (iykyk)
+
+
+## User Interface
+
 ![Luxe Chat in Luxe Classic with Comic faces: a nine-message release-night conversation, and the analysis panel open on a message where another speaker's quoted anger is excluded](luxe-classic.png)
 
 The demo conversation exercises the engine: joy from a reviewed cue ("relieved"), a reading withheld because "not" negates "happy", anger, sadness, fear while another speaker's quoted "furious" is excluded (open in the analysis panel above), surprise, no reading for the conventional "Happy to help", strong joy from "thrilled" plus "!!!", and affection. Each reading picks a [Comic Chat face](docs/design/COMIC_FACES.md).
