@@ -1,5 +1,7 @@
 # Luxe Chat
 
+# [YouTube Demo](https://youtu.be/HLBkvglFsNE)
+
 A restrained communication workspace powered by **Typelex**, a deterministic and explainable affect-analysis engine.
 
 Typelex runs in your browser and is rule-based: every reading shows the words it came from, and anything it can't read with confidence is left unlabelled rather than guessed.
