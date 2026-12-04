@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [feat/luxe-chat-foundation]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run lint:css
+      - run: npm run build
+      - run: npm run build-storybook
+
+  # Typelex R2/G9: identical canonical bytes across Node majors and browser engines. Every
+  # runtime must reproduce the committed frozen-foundation digest. See docs/typelex/BASELINE.md.
+  typelex-parity:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit firefox
+        working-directory: packages/emotion-engine
+      - run: npm run baseline:check --workspace @luxe/typelex
+      - run: npm run pack:check --workspace @luxe/typelex
+      - run: npm run snapshot:check --workspace @luxe/typelex
+      - run: npm run parity:typelex -- --require=chromium,webkit,firefox
+      - run: npm run eval:typelex
+      # Keeps the benchmark harness runnable. Not a performance gate: shared runners are too
+      # noisy for that (directive §9).
+      - run: npm run bench:typelex -- --quick
+
+  # Typelex in the real app: production build, a real browser, external network blocked
+  # (apps/chat/e2e). The Slice 2 exit check (edit → withheld → inspect scope → send offline) and
+  # the Slice 4 controls (off switch, override, IME pause, storage boundary). Then the G12 gates
+  # (bundle increment, cache heap) and a smoke run of the input-to-paint harness.
+  chat-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/chat
+      - run: npm run build
+      - run: npm run e2e --workspace @luxe/chat
+      # Iteration 1: layouts at 320, 768, 1280, and 200% zoom in both themes (no horizontal scroll,
+      # nothing clipped or covered, 44×44 targets, reading order), then axe-core over every story.
+      - run: npm run layout:check --workspace @luxe/chat
+      - run: npm run build-storybook
+      - run: npm run a11y:storybook
+      # Roadmap Iteration 4 exit check: two browsers through the app against a local
+      # `wrangler dev` Worker (shared order, own messages, history, reconnect after a restart),
+      # plus the protocol smoke test (unauthorized entry, duplicate rejection).
+      - run: npm run e2e:realtime --workspace @luxe/chat
+      # G12 gates: deterministic byte and heap budgets, so they can fail CI.
+      - run: npm run perf:bundle --workspace @luxe/chat
+      - run: npm run perf:heap --workspace @luxe/chat
+      # Keeps the input-to-paint harness runnable. Not a latency gate: shared runners are too
+      # noisy, and G11 needs reference devices (directive §9).
+      - run: npm run perf:paint --workspace @luxe/chat -- --quick

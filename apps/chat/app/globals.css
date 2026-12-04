@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+@import "@luxe/ui/styles.css";
+
+html { background: var(--luxe-canvas); }
+body { margin: 0; }
+/* The app fills the window and scrolls inside itself, so the page never rubber-bands. */
+html, body { overscroll-behavior: none; }
+::selection { color: #08090a; background: #f1d58a; }

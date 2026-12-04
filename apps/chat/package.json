@@ -1,0 +1,36 @@
+{
+  "name": "@luxe/chat",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node e2e/typelex-negation.e2e.mjs && node e2e/typelex-controls.e2e.mjs && node e2e/theme.e2e.mjs",
+    "e2e:realtime": "node e2e/realtime.e2e.mjs",
+    "perf:paint": "node e2e/input-to-paint.mjs",
+    "perf:bundle": "node scripts/bundle-delta.mjs",
+    "perf:heap": "node --expose-gc scripts/cache-heap.mjs",
+    "layout:check": "node scripts/layout-check.mjs"
+  },
+  "dependencies": {
+    "@luxe/protocol": "0.1.0",
+    "@luxe/typelex": "0.1.0",
+    "@luxe/ui": "0.1.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vitest": "^3.0.0"
+  }
+}

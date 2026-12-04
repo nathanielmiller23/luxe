@@ -1,0 +1,33 @@
+{
+  "name": "@luxe/typelex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.harness.json",
+    "test": "vitest run",
+    "baseline": "node scripts/baseline.mjs",
+    "baseline:check": "node scripts/baseline.mjs --check",
+    "bench": "node scripts/bench.mjs",
+    "eval": "node scripts/eval.mjs",
+    "parity": "node scripts/parity.mjs",
+    "pack": "node scripts/compile-pack.mjs",
+    "pack:check": "node scripts/compile-pack.mjs --check",
+    "snapshot": "node scripts/snapshot.mjs",
+    "snapshot:check": "node scripts/snapshot.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fast-check": "^4.0.0",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vitest": "^3.0.0"
+  }
+}

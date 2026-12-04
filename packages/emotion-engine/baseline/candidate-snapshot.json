@@ -1,0 +1,1410 @@
+{
+ "schema": "typelex.snapshot/1",
+ "identity": {
+  "engineVersion": "0.4.0-dev.4",
+  "pack": {
+   "id": "en.core",
+   "digest": "sha256:369299330374acf07d7499306a5cb36ca4b369ae442b7d39fc3f3d36972497bb"
+  },
+  "localeProfile": "en/nfkc+en-US-lower+apostrophe/1",
+  "decisionPolicy": "v1/1"
+ },
+ "note": "Behavior snapshot of the current engine over all fixtures. Regenerate deliberately with `npm run snapshot --workspace @luxe/typelex`, and record the change in docs/typelex/CHANGELOG.md.",
+ "items": {
+  "probe.operational-broken": {
+   "text": "The build is broken.",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "probe.negated-sad": {
+   "text": "I’m not sad.",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2"
+   ],
+   "exclusions": []
+  },
+  "probe.contraction-wasnt": {
+   "text": "I wasn’t happy",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "wasn’t|negation|joy|-2"
+   ],
+   "exclusions": []
+  },
+  "probe.reported-fury": {
+   "text": "She said “I’m furious.”",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "furious|quoted"
+   ]
+  },
+  "probe.cross-clause-exclamation": {
+   "text": "I love this! I am sad",
+   "decision": "expressed:affection+sadness",
+   "emotion": "affection",
+   "support": "medium",
+   "intensity": 70,
+   "scores": {
+    "affection": 3.25,
+    "sadness": 2
+   },
+   "evidence": [
+    "love|lexicon|affection|3",
+    "!|punctuation|affection|0.25",
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "probe.contrast-tie": {
+   "text": "I’m sad, but I’m happy for you.",
+   "decision": "mixed:joy,sadness",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {
+    "joy": 2.25,
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "happy|lexicon|joy|2",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "probe.suppression-reconcile": {
+   "text": "not angry",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "angry|lexicon|anger|2",
+    "not|negation|anger|-2"
+   ],
+   "exclusions": []
+  },
+  "probe.greeting": {
+   "text": "hello",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "probe.standalone-laughter-emoji": {
+   "text": "😂",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "😂|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "probe.prototype-key": {
+   "text": "constructor",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s001": {
+   "text": "I was scared, but I’m so happy for you!",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 55,
+   "scores": {
+    "joy": 3,
+    "fear": 1
+   },
+   "evidence": [
+    "scared|lexicon|fear|2",
+    "was|tense|fear|-1",
+    "happy|lexicon|joy|2",
+    "so|intensifier|joy|0.5",
+    "!|punctuation|joy|0.25",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s002": {
+   "text": "She said ‘I’m so happy for you!’",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "happy|quoted"
+   ]
+  },
+  "s003": {
+   "text": "It passes",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s004": {
+   "text": "Yes! It finally passes 🎉",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 45,
+   "scores": {
+    "joy": 3.25
+   },
+   "evidence": [
+    "Yes|lexicon|joy|2",
+    "!|punctuation|joy|0.25",
+    "🎉|lexicon|joy|1"
+   ],
+   "exclusions": []
+  },
+  "s005": {
+   "text": "Would love an ETA",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "love|conventional"
+   ]
+  },
+  "s006": {
+   "text": "I’m heartbroken",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "sadness": 3
+   },
+   "evidence": [
+    "heartbroken|lexicon|sadness|3"
+   ],
+   "exclusions": []
+  },
+  "s007": {
+   "text": "The build is broken.",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s008": {
+   "text": "I’m worried about this release",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "worried|lexicon|fear|2"
+   ],
+   "exclusions": []
+  },
+  "s009": {
+   "text": "The surprise is at 8",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "surprise|not_self_attributed"
+   ]
+  },
+  "s010": {
+   "text": "I’m thrilled she won, but she looks worried",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "joy": 3
+   },
+   "evidence": [
+    "thrilled|lexicon|joy|3"
+   ],
+   "exclusions": [
+    "worried|other_experiencer"
+   ]
+  },
+  "s011": {
+   "text": "Love this for us /s",
+   "decision": "abstained:ambiguous",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "Love|ironic"
+   ]
+  },
+  "s012": {
+   "text": "I’m worried about tomorrow",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "worried|lexicon|fear|2"
+   ],
+   "exclusions": []
+  },
+  "s013": {
+   "text": "Are you worried?",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "worried|addressee"
+   ]
+  },
+  "s014": {
+   "text": "I miss you",
+   "decision": "expressed:affection",
+   "emotion": "affection",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "affection": 2
+   },
+   "evidence": [
+    "miss you|lexicon|affection|2"
+   ],
+   "exclusions": []
+  },
+  "s015": {
+   "text": "Did you miss your train?",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "miss|addressee"
+   ]
+  },
+  "s016": {
+   "text": "I’m over the moon about it",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "joy": 3
+   },
+   "evidence": [
+    "over the moon|lexicon|joy|3"
+   ],
+   "exclusions": []
+  },
+  "s017": {
+   "text": "I love you",
+   "decision": "expressed:affection",
+   "emotion": "affection",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "affection": 3
+   },
+   "evidence": [
+    "love|lexicon|affection|3"
+   ],
+   "exclusions": []
+  },
+  "s018": {
+   "text": "so excited",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 50,
+   "scores": {
+    "joy": 2.5
+   },
+   "evidence": [
+    "excited|lexicon|joy|2",
+    "so|intensifier|joy|0.5"
+   ],
+   "exclusions": []
+  },
+  "s019": {
+   "text": "so I left",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s020": {
+   "text": "Mira said ‘I’m furious,’ and I’m scared",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "scared|lexicon|fear|2"
+   ],
+   "exclusions": [
+    "furious|quoted"
+   ]
+  },
+  "s021": {
+   "text": "I was angry; now I’m relieved",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2,
+    "anger": 1
+   },
+   "evidence": [
+    "angry|lexicon|anger|2",
+    "was|tense|anger|-1",
+    "relieved|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "s022": {
+   "text": "If I were angry, I’d leave",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "angry|hypothetical"
+   ]
+  },
+  "s023": {
+   "text": "Why am I so nervous?",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 50,
+   "scores": {
+    "fear": 2.5
+   },
+   "evidence": [
+    "nervous|lexicon|fear|2",
+    "so|intensifier|fear|0.5"
+   ],
+   "exclusions": []
+  },
+  "s024": {
+   "text": "Are you nervous?",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "nervous|addressee"
+   ]
+  },
+  "s025": {
+   "text": "I’m sad to leave and excited to start",
+   "decision": "mixed:joy,sadness",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {
+    "joy": 2,
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "excited|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "s026": {
+   "text": "Great, another outage /s",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s027": {
+   "text": "Great, another outage",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s028": {
+   "text": "not only happy but excited",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 40,
+   "scores": {
+    "joy": 4.25
+   },
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "excited|lexicon|joy|2",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s029": {
+   "text": "not unhappy",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "unhappy|lexicon|sadness|2",
+    "not|negation|sadness|-2"
+   ],
+   "exclusions": []
+  },
+  "s030": {
+   "text": "not never happy",
+   "decision": "abstained:ambiguous",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "happy|ambiguous_negation"
+   ]
+  },
+  "s031": {
+   "text": "I’m not sad, but I’m so happy for you!",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 55,
+   "scores": {
+    "joy": 3
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2",
+    "happy|lexicon|joy|2",
+    "so|intensifier|joy|0.5",
+    "!|punctuation|joy|0.25",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s032": {
+   "text": "I’m not sad, but I’m happy for you!",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 45,
+   "scores": {
+    "joy": 2.5
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2",
+    "happy|lexicon|joy|2",
+    "!|punctuation|joy|0.25",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s033": {
+   "text": "Same, I’m nervous too",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "nervous|lexicon|fear|2"
+   ],
+   "exclusions": []
+  },
+  "s034": {
+   "text": "Same",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s035": {
+   "text": "ok",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s036": {
+   "text": "I’m furious",
+   "decision": "expressed:anger",
+   "emotion": "anger",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "anger": 3
+   },
+   "evidence": [
+    "furious|lexicon|anger|3"
+   ],
+   "exclusions": []
+  },
+  "s037": {
+   "text": "She said ‘I’m furious’",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "furious|quoted"
+   ]
+  },
+  "s038": {
+   "text": "I’m nervous",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "nervous|lexicon|fear|2"
+   ],
+   "exclusions": []
+  },
+  "s039": {
+   "text": "I am sad",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "s040": {
+   "text": "I am not sad",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2"
+   ],
+   "exclusions": []
+  },
+  "s041": {
+   "text": "I am not sad. I’m thrilled.",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "joy": 3
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2",
+    "thrilled|lexicon|joy|3"
+   ],
+   "exclusions": []
+  },
+  "s042": {
+   "text": "I’m happy",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "happy|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "s043": {
+   "text": "I’m slightly happy",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 28,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "slightly|diminisher|joy|0"
+   ],
+   "exclusions": []
+  },
+  "s044": {
+   "text": "I’m extremely happy!",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 55,
+   "scores": {
+    "joy": 2.75
+   },
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "extremely|intensifier|joy|0.5",
+    "!|punctuation|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s045": {
+   "text": "I’m sad. Great work!",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "s046": {
+   "text": "I’m sad! Great work.",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 45,
+   "scores": {
+    "sadness": 2.25
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "!|punctuation|sadness|0.25"
+   ],
+   "exclusions": []
+  },
+  "s047": {
+   "text": "That was sick",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s048": {
+   "text": "I’m sick of waiting",
+   "decision": "expressed:anger",
+   "emotion": "anger",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "anger": 2
+   },
+   "evidence": [
+    "sick of|lexicon|anger|2"
+   ],
+   "exclusions": []
+  },
+  "s049": {
+   "text": "I’d love an ETA",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "love|conventional"
+   ]
+  },
+  "s050": {
+   "text": "grep for `love`",
+   "decision": "abstained:protected_content",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "love|protected:code"
+   ]
+  },
+  "s051": {
+   "text": "I am sad and excited",
+   "decision": "mixed:joy,sadness",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {
+    "joy": 2,
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "excited|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "s052": {
+   "text": "She is sad and I am excited",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "excited|lexicon|joy|2"
+   ],
+   "exclusions": [
+    "sad|other_experiencer"
+   ]
+  },
+  "s053": {
+   "text": "yay 🎉",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "high",
+   "intensity": 40,
+   "scores": {
+    "joy": 3
+   },
+   "evidence": [
+    "yay|lexicon|joy|2",
+    "🎉|lexicon|joy|1"
+   ],
+   "exclusions": []
+  },
+  "s054": {
+   "text": "run deploy 🎉",
+   "decision": "abstained:weak",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {
+    "joy": 1
+   },
+   "evidence": [
+    "🎉|lexicon|joy|1"
+   ],
+   "exclusions": []
+  },
+  "s055": {
+   "text": "run deploy",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s056": {
+   "text": "😭",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s057": {
+   "text": "I’m laughing so hard 😭",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 20,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "laughing|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "s058": {
+   "text": "I like the fix",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s059": {
+   "text": "ﬁ love love",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "love|not_self_attributed",
+    "love|not_self_attributed"
+   ]
+  },
+  "s060": {
+   "text": "API CPU GPU",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s061": {
+   "text": "!!!",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s062": {
+   "text": "OK.",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s063": {
+   "text": "hello",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s064": {
+   "text": "01:30",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s065": {
+   "text": "constructor",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s066": {
+   "text": "valueOf",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "s067": {
+   "text": "She said “furious”. I am scared.",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "scared|lexicon|fear|2"
+   ],
+   "exclusions": [
+    "furious|quoted"
+   ]
+  },
+  "s068": {
+   "text": "I’m sad the build is broken, but I’m so happy for you!",
+   "decision": "expressed:joy+sadness",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 55,
+   "scores": {
+    "joy": 3,
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "happy|lexicon|joy|2",
+    "so|intensifier|joy|0.5",
+    "!|punctuation|joy|0.25",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s069": {
+   "text": "I’m sad the build is broken, but she said ‘I’m so happy for you!’",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": [
+    "happy|quoted"
+   ]
+  },
+  "s070": {
+   "text": "I’m not sad.",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "not|negation|sadness|-2"
+   ],
+   "exclusions": []
+  },
+  "s071": {
+   "text": "I wasn’t happy",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "wasn’t|negation|joy|-2"
+   ],
+   "exclusions": []
+  },
+  "s072": {
+   "text": "She said “I’m furious.”",
+   "decision": "abstained:quoted_or_reported",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "furious|quoted"
+   ]
+  },
+  "s073": {
+   "text": "I love this! I am sad",
+   "decision": "expressed:affection+sadness",
+   "emotion": "affection",
+   "support": "medium",
+   "intensity": 70,
+   "scores": {
+    "affection": 3.25,
+    "sadness": 2
+   },
+   "evidence": [
+    "love|lexicon|affection|3",
+    "!|punctuation|affection|0.25",
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "s074": {
+   "text": "I’m sad, but I’m happy for you.",
+   "decision": "mixed:joy,sadness",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {
+    "joy": 2.25,
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2",
+    "happy|lexicon|joy|2",
+    "but|contrast|joy|0.25"
+   ],
+   "exclusions": []
+  },
+  "s075": {
+   "text": "not angry",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "angry|lexicon|anger|2",
+    "not|negation|anger|-2"
+   ],
+   "exclusions": []
+  },
+  "s076": {
+   "text": "😂",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "😂|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "p001": {
+   "text": "I really love the restraint in this direction.",
+   "decision": "expressed:affection",
+   "emotion": "affection",
+   "support": "high",
+   "intensity": 81,
+   "scores": {
+    "affection": 3.75
+   },
+   "evidence": [
+    "love|lexicon|affection|3",
+    "really|intensifier|affection|0.75"
+   ],
+   "exclusions": []
+  },
+  "p002": {
+   "text": "The deployment window moved to 01:30.",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "p003": {
+   "text": "ﬁ love the restraint in this direction.",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "love|not_self_attributed"
+   ]
+  },
+  "p004": {
+   "text": "The deployment window moved to 01:30. I am honestly relieved.",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "relieved|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "p005": {
+   "text": "I am not happy about the access change.",
+   "decision": "abstained:negated",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [
+    "happy|lexicon|joy|2",
+    "not|negation|joy|-2"
+   ],
+   "exclusions": []
+  },
+  "u001": {
+   "text": "",
+   "decision": "abstained:empty",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": []
+  },
+  "u002": {
+   "text": "👩‍👩‍👧 love",
+   "decision": "expressed:affection",
+   "emotion": "affection",
+   "support": "medium",
+   "intensity": 65,
+   "scores": {
+    "affection": 3
+   },
+   "evidence": [
+    "love|lexicon|affection|3"
+   ],
+   "exclusions": []
+  },
+  "u003": {
+   "text": "👍🏽 happy",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "happy|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "u004": {
+   "text": "🇯🇵 sad",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "u005": {
+   "text": "1️⃣ scared",
+   "decision": "expressed:fear",
+   "emotion": "fear",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "fear": 2
+   },
+   "evidence": [
+    "scared|lexicon|fear|2"
+   ],
+   "exclusions": []
+  },
+  "u006": {
+   "text": "❤️ love",
+   "decision": "expressed:affection",
+   "emotion": "affection",
+   "support": "high",
+   "intensity": 65,
+   "scores": {
+    "affection": 5
+   },
+   "evidence": [
+    "❤️|lexicon|affection|2",
+    "love|lexicon|affection|3"
+   ],
+   "exclusions": []
+  },
+  "u007": {
+   "text": "́happy",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "happy|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "u008": {
+   "text": "אני שמח happy",
+   "decision": "abstained:ordinary",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "happy|not_self_attributed"
+   ]
+  },
+  "u009": {
+   "text": "\ud83d sad \ude00",
+   "decision": "expressed:sadness",
+   "emotion": "sadness",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "sadness": 2
+   },
+   "evidence": [
+    "sad|lexicon|sadness|2"
+   ],
+   "exclusions": []
+  },
+  "u010": {
+   "text": "Ｈａｐｐｙ ﬁ",
+   "decision": "expressed:joy",
+   "emotion": "joy",
+   "support": "medium",
+   "intensity": 40,
+   "scores": {
+    "joy": 2
+   },
+   "evidence": [
+    "Ｈａｐｐｙ|lexicon|joy|2"
+   ],
+   "exclusions": []
+  },
+  "u011": {
+   "text": "https://example.com/happy?love=1 and me@sad.example",
+   "decision": "abstained:protected_content",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "happy|protected:url",
+    "love|protected:url",
+    "sad|protected:email"
+   ]
+  },
+  "u012": {
+   "text": "```\nsad = true\n```",
+   "decision": "abstained:protected_content",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "sad|protected:code"
+   ]
+  },
+  "u013": {
+   "text": "> I'm furious\nok",
+   "decision": "abstained:protected_content",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "furious|protected:quoted_reply"
+   ]
+  },
+  "u014": {
+   "text": "#happy channel and @sad.bot",
+   "decision": "abstained:protected_content",
+   "emotion": "neutral",
+   "support": "low",
+   "intensity": 0,
+   "scores": {},
+   "evidence": [],
+   "exclusions": [
+    "happy|protected:channel",
+    "sad|protected:mention"
+   ]
+  }
+ }
+}

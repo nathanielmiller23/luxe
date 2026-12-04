@@ -1,0 +1,7155 @@
+{
+ "schema": "typelex.baseline/1",
+ "engineVersion": "0.1.0-foundation",
+ "foundationSourceDigest": "86b33e177954419512859920675767fb52c08a3b08e7c68b681cf6cc6d3f0bf4",
+ "fixtures": {
+  "baseline-probes.json": "ea74979b0df74d40423c26c46756951bb4e94945fd8b4b6bb182de8cd7bfdad7",
+  "smoke.json": "c41da7ab0f71a22993a750fd4ff9da962efe35a12f033d80ff4708c3468d6580"
+ },
+ "itemCount": 105,
+ "outputsSha256": "4e6ea0c2a75a01ce0a7b9f08c6b627699e1bb0ad941c7cb9450df8a074d2dea3",
+ "note": "Canonical outputs of the frozen foundation. NaN/undefined defects are tagged (__nonfinite__/__undefined__). Regenerate only when fixtures change.",
+ "outputs": [
+  {
+   "id": "probe.operational-broken",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 2,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.33
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "The",
+      "normalized": "the",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "build",
+      "normalized": "build",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 10,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "broken",
+      "normalized": "broken",
+      "kind": "word",
+      "start": 13,
+      "end": 19
+     }
+    ],
+    "evidence": [
+     {
+      "token": "broken",
+      "emotion": "sadness",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "probe.negated-sad",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 2.25,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "probe.contraction-wasnt",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "wasn’t",
+      "normalized": "wasn't",
+      "kind": "word",
+      "start": 2,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "probe.reported-fury",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 10,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 14,
+      "end": 21
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "probe.cross-clause-exclamation",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 3.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 7,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 11,
+      "end": 12
+     },
+     {
+      "index": 4,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 13,
+      "end": 14
+     },
+     {
+      "index": 5,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 15,
+      "end": 17
+     },
+     {
+      "index": 6,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 18,
+      "end": 21
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 6
+     },
+     {
+      "token": "!",
+      "emotion": "sadness",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "affection selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "probe.contrast-tie",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 17,
+      "end": 22
+     },
+     {
+      "index": 5,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 23,
+      "end": 26
+     },
+     {
+      "index": 6,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 27,
+      "end": 30
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 4
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "probe.suppression-reconcile",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "angry",
+      "normalized": "angry",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     }
+    ],
+    "evidence": [
+     {
+      "token": "angry",
+      "emotion": "neutral",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "probe.greeting",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 1,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.17
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "hello",
+      "normalized": "hello",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     }
+    ],
+    "evidence": [
+     {
+      "token": "hello",
+      "emotion": "joy",
+      "delta": 1,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "probe.standalone-laughter-emoji",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "😂",
+      "normalized": "😂",
+      "kind": "emoji",
+      "start": 0,
+      "end": 2
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "probe.prototype-key",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0,
+     "undefined": {
+      "__nonfinite__": "NaN"
+     }
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "constructor",
+      "normalized": "constructor",
+      "kind": "word",
+      "start": 0,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "constructor",
+      "emotion": {
+       "__undefined__": true
+      },
+      "delta": {
+       "__nonfinite__": "NaN"
+      },
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s001",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 4,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 3,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "was",
+      "normalized": "was",
+      "kind": "word",
+      "start": 2,
+      "end": 5
+     },
+     {
+      "index": 2,
+      "value": "scared",
+      "normalized": "scared",
+      "kind": "word",
+      "start": 6,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 14,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 18,
+      "end": 21
+     },
+     {
+      "index": 5,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 22,
+      "end": 24
+     },
+     {
+      "index": 6,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 25,
+      "end": 30
+     },
+     {
+      "index": 7,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 31,
+      "end": 34
+     },
+     {
+      "index": 8,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 35,
+      "end": 38
+     },
+     {
+      "index": 9,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 38,
+      "end": 39
+     }
+    ],
+    "evidence": [
+     {
+      "token": "scared",
+      "emotion": "fear",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 6
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "joy selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s002",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 4,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 10,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 14,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 17,
+      "end": 22
+     },
+     {
+      "index": 5,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 23,
+      "end": 26
+     },
+     {
+      "index": 6,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 27,
+      "end": 30
+     },
+     {
+      "index": 7,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 30,
+      "end": 31
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 4
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "joy selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s003",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "It",
+      "normalized": "it",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "passes",
+      "normalized": "passes",
+      "kind": "word",
+      "start": 3,
+      "end": 9
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s004",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Yes",
+      "normalized": "yes",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 3,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "It",
+      "normalized": "it",
+      "kind": "word",
+      "start": 5,
+      "end": 7
+     },
+     {
+      "index": 3,
+      "value": "finally",
+      "normalized": "finally",
+      "kind": "word",
+      "start": 8,
+      "end": 15
+     },
+     {
+      "index": 4,
+      "value": "passes",
+      "normalized": "passes",
+      "kind": "word",
+      "start": 16,
+      "end": 22
+     },
+     {
+      "index": 5,
+      "value": "🎉",
+      "normalized": "🎉",
+      "kind": "emoji",
+      "start": 23,
+      "end": 25
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s005",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Would",
+      "normalized": "would",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 6,
+      "end": 10
+     },
+     {
+      "index": 2,
+      "value": "an",
+      "normalized": "an",
+      "kind": "word",
+      "start": 11,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "ETA",
+      "normalized": "eta",
+      "kind": "word",
+      "start": 14,
+      "end": 17
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s006",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "heartbroken",
+      "normalized": "heartbroken",
+      "kind": "word",
+      "start": 4,
+      "end": 15
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s007",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 2,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.33
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "The",
+      "normalized": "the",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "build",
+      "normalized": "build",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 10,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "broken",
+      "normalized": "broken",
+      "kind": "word",
+      "start": 13,
+      "end": 19
+     }
+    ],
+    "evidence": [
+     {
+      "token": "broken",
+      "emotion": "sadness",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s008",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "worried",
+      "normalized": "worried",
+      "kind": "word",
+      "start": 4,
+      "end": 11
+     },
+     {
+      "index": 2,
+      "value": "about",
+      "normalized": "about",
+      "kind": "word",
+      "start": 12,
+      "end": 17
+     },
+     {
+      "index": 3,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 18,
+      "end": 22
+     },
+     {
+      "index": 4,
+      "value": "release",
+      "normalized": "release",
+      "kind": "word",
+      "start": 23,
+      "end": 30
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s009",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "surprise",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 3
+    },
+    "rendering": {
+     "emotion": "surprise",
+     "expression": "startled",
+     "gesture": "double_take",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "The",
+      "normalized": "the",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "surprise",
+      "normalized": "surprise",
+      "kind": "word",
+      "start": 4,
+      "end": 12
+     },
+     {
+      "index": 2,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 13,
+      "end": 15
+     },
+     {
+      "index": 3,
+      "value": "at",
+      "normalized": "at",
+      "kind": "word",
+      "start": 16,
+      "end": 18
+     },
+     {
+      "index": 4,
+      "value": "8",
+      "normalized": "8",
+      "kind": "word",
+      "start": 19,
+      "end": 20
+     }
+    ],
+    "evidence": [
+     {
+      "token": "surprise",
+      "emotion": "surprise",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "surprise selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s010",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "thrilled",
+      "normalized": "thrilled",
+      "kind": "word",
+      "start": 4,
+      "end": 12
+     },
+     {
+      "index": 2,
+      "value": "she",
+      "normalized": "she",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 3,
+      "value": "won",
+      "normalized": "won",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 4,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 22,
+      "end": 25
+     },
+     {
+      "index": 5,
+      "value": "she",
+      "normalized": "she",
+      "kind": "word",
+      "start": 26,
+      "end": 29
+     },
+     {
+      "index": 6,
+      "value": "looks",
+      "normalized": "looks",
+      "kind": "word",
+      "start": 30,
+      "end": 35
+     },
+     {
+      "index": 7,
+      "value": "worried",
+      "normalized": "worried",
+      "kind": "word",
+      "start": 36,
+      "end": 43
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s011",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     },
+     {
+      "index": 1,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 5,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 10,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "us",
+      "normalized": "us",
+      "kind": "word",
+      "start": 14,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "s",
+      "normalized": "s",
+      "kind": "word",
+      "start": 18,
+      "end": 19
+     }
+    ],
+    "evidence": [
+     {
+      "token": "Love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s012",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "worried",
+      "normalized": "worried",
+      "kind": "word",
+      "start": 4,
+      "end": 11
+     },
+     {
+      "index": 2,
+      "value": "about",
+      "normalized": "about",
+      "kind": "word",
+      "start": 12,
+      "end": 17
+     },
+     {
+      "index": 3,
+      "value": "tomorrow",
+      "normalized": "tomorrow",
+      "kind": "word",
+      "start": 18,
+      "end": 26
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s013",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Are",
+      "normalized": "are",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "worried",
+      "normalized": "worried",
+      "kind": "word",
+      "start": 8,
+      "end": 15
+     },
+     {
+      "index": 3,
+      "value": "?",
+      "normalized": "?",
+      "kind": "punctuation",
+      "start": 15,
+      "end": 16
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s014",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "miss",
+      "normalized": "miss",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 7,
+      "end": 10
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s015",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Did",
+      "normalized": "did",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "miss",
+      "normalized": "miss",
+      "kind": "word",
+      "start": 8,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "your",
+      "normalized": "your",
+      "kind": "word",
+      "start": 13,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "train",
+      "normalized": "train",
+      "kind": "word",
+      "start": 18,
+      "end": 23
+     },
+     {
+      "index": 5,
+      "value": "?",
+      "normalized": "?",
+      "kind": "punctuation",
+      "start": 23,
+      "end": 24
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s016",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "over",
+      "normalized": "over",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "moon",
+      "normalized": "moon",
+      "kind": "word",
+      "start": 13,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "about",
+      "normalized": "about",
+      "kind": "word",
+      "start": 18,
+      "end": 23
+     },
+     {
+      "index": 5,
+      "value": "it",
+      "normalized": "it",
+      "kind": "word",
+      "start": 24,
+      "end": 26
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s017",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 7,
+      "end": 10
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s018",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3.75,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.63
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "excited",
+      "normalized": "excited",
+      "kind": "word",
+      "start": 3,
+      "end": 10
+     }
+    ],
+    "evidence": [
+     {
+      "token": "excited",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s019",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 3,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "left",
+      "normalized": "left",
+      "kind": "word",
+      "start": 5,
+      "end": 9
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s020",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 3,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Mira",
+      "normalized": "mira",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 5,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 11,
+      "end": 14
+     },
+     {
+      "index": 3,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 15,
+      "end": 22
+     },
+     {
+      "index": 4,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 25,
+      "end": 28
+     },
+     {
+      "index": 5,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 29,
+      "end": 32
+     },
+     {
+      "index": 6,
+      "value": "scared",
+      "normalized": "scared",
+      "kind": "word",
+      "start": 33,
+      "end": 39
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     },
+     {
+      "token": "scared",
+      "emotion": "fear",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 6
+     }
+    ],
+    "summary": "anger selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s021",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 3,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "was",
+      "normalized": "was",
+      "kind": "word",
+      "start": 2,
+      "end": 5
+     },
+     {
+      "index": 2,
+      "value": "angry",
+      "normalized": "angry",
+      "kind": "word",
+      "start": 6,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "now",
+      "normalized": "now",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "relieved",
+      "normalized": "relieved",
+      "kind": "word",
+      "start": 21,
+      "end": 29
+     }
+    ],
+    "evidence": [
+     {
+      "token": "angry",
+      "emotion": "anger",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s022",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 3,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "If",
+      "normalized": "if",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 3,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "were",
+      "normalized": "were",
+      "kind": "word",
+      "start": 5,
+      "end": 9
+     },
+     {
+      "index": 3,
+      "value": "angry",
+      "normalized": "angry",
+      "kind": "word",
+      "start": 10,
+      "end": 15
+     },
+     {
+      "index": 4,
+      "value": "I’d",
+      "normalized": "i'd",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "leave",
+      "normalized": "leave",
+      "kind": "word",
+      "start": 21,
+      "end": 26
+     }
+    ],
+    "evidence": [
+     {
+      "token": "angry",
+      "emotion": "anger",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s023",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "fear",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 2.5,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "fear",
+     "expression": "uneasy",
+     "gesture": "guarded",
+     "intensity": 0.42
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Why",
+      "normalized": "why",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 4,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 7,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 9,
+      "end": 11
+     },
+     {
+      "index": 4,
+      "value": "nervous",
+      "normalized": "nervous",
+      "kind": "word",
+      "start": 12,
+      "end": 19
+     },
+     {
+      "index": 5,
+      "value": "?",
+      "normalized": "?",
+      "kind": "punctuation",
+      "start": 19,
+      "end": 20
+     }
+    ],
+    "evidence": [
+     {
+      "token": "nervous",
+      "emotion": "fear",
+      "delta": 2.5,
+      "rule": "intensifier",
+      "tokenIndex": 4
+     }
+    ],
+    "summary": "fear selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s024",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "fear",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 2,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "fear",
+     "expression": "uneasy",
+     "gesture": "guarded",
+     "intensity": 0.33
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Are",
+      "normalized": "are",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "nervous",
+      "normalized": "nervous",
+      "kind": "word",
+      "start": 8,
+      "end": 15
+     },
+     {
+      "index": 3,
+      "value": "?",
+      "normalized": "?",
+      "kind": "punctuation",
+      "start": 15,
+      "end": 16
+     }
+    ],
+    "evidence": [
+     {
+      "token": "nervous",
+      "emotion": "fear",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "fear selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s025",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "to",
+      "normalized": "to",
+      "kind": "word",
+      "start": 8,
+      "end": 10
+     },
+     {
+      "index": 3,
+      "value": "leave",
+      "normalized": "leave",
+      "kind": "word",
+      "start": 11,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "excited",
+      "normalized": "excited",
+      "kind": "word",
+      "start": 21,
+      "end": 28
+     },
+     {
+      "index": 6,
+      "value": "to",
+      "normalized": "to",
+      "kind": "word",
+      "start": 29,
+      "end": 31
+     },
+     {
+      "index": 7,
+      "value": "start",
+      "normalized": "start",
+      "kind": "word",
+      "start": 32,
+      "end": 37
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "excited",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s026",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Great",
+      "normalized": "great",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "another",
+      "normalized": "another",
+      "kind": "word",
+      "start": 7,
+      "end": 14
+     },
+     {
+      "index": 2,
+      "value": "outage",
+      "normalized": "outage",
+      "kind": "word",
+      "start": 15,
+      "end": 21
+     },
+     {
+      "index": 3,
+      "value": "s",
+      "normalized": "s",
+      "kind": "word",
+      "start": 23,
+      "end": 24
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s027",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Great",
+      "normalized": "great",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "another",
+      "normalized": "another",
+      "kind": "word",
+      "start": 7,
+      "end": 14
+     },
+     {
+      "index": 2,
+      "value": "outage",
+      "normalized": "outage",
+      "kind": "word",
+      "start": 15,
+      "end": 21
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s028",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 2.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "only",
+      "normalized": "only",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     },
+     {
+      "index": 3,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 15,
+      "end": 18
+     },
+     {
+      "index": 4,
+      "value": "excited",
+      "normalized": "excited",
+      "kind": "word",
+      "start": 19,
+      "end": 26
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "sadness",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     },
+     {
+      "token": "excited",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 4
+     }
+    ],
+    "summary": "joy selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s029",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "unhappy",
+      "normalized": "unhappy",
+      "kind": "word",
+      "start": 4,
+      "end": 11
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s030",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 2.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "never",
+      "normalized": "never",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 10,
+      "end": 15
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "sadness",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s031",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 6.25,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 1
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 21,
+      "end": 23
+     },
+     {
+      "index": 6,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 24,
+      "end": 29
+     },
+     {
+      "index": 7,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 30,
+      "end": 33
+     },
+     {
+      "index": 8,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 34,
+      "end": 37
+     },
+     {
+      "index": 9,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 37,
+      "end": 38
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 6
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "joy selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s032",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 5.5,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.92
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 17,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 21,
+      "end": 26
+     },
+     {
+      "index": 6,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 27,
+      "end": 30
+     },
+     {
+      "index": 7,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 31,
+      "end": 34
+     },
+     {
+      "index": 8,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 34,
+      "end": 35
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "joy selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s033",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "fear",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 2,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "fear",
+     "expression": "uneasy",
+     "gesture": "guarded",
+     "intensity": 0.33
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Same",
+      "normalized": "same",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     },
+     {
+      "index": 1,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 6,
+      "end": 9
+     },
+     {
+      "index": 2,
+      "value": "nervous",
+      "normalized": "nervous",
+      "kind": "word",
+      "start": 10,
+      "end": 17
+     },
+     {
+      "index": 3,
+      "value": "too",
+      "normalized": "too",
+      "kind": "word",
+      "start": 18,
+      "end": 21
+     }
+    ],
+    "evidence": [
+     {
+      "token": "nervous",
+      "emotion": "fear",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "fear selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s034",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Same",
+      "normalized": "same",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s035",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "ok",
+      "normalized": "ok",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s036",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 4,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s037",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 10,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "furious’",
+      "normalized": "furious'",
+      "kind": "word",
+      "start": 14,
+      "end": 22
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s038",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "fear",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 2,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "fear",
+     "expression": "uneasy",
+     "gesture": "guarded",
+     "intensity": 0.33
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "nervous",
+      "normalized": "nervous",
+      "kind": "word",
+      "start": 4,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "nervous",
+      "emotion": "fear",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "fear selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s039",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 2,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s040",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 2.25,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 2,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s041",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 2.25,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 2,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     },
+     {
+      "index": 4,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 14,
+      "end": 17
+     },
+     {
+      "index": 5,
+      "value": "thrilled",
+      "normalized": "thrilled",
+      "kind": "word",
+      "start": 18,
+      "end": 26
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s042",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s043",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 1.65,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.27
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "slightly",
+      "normalized": "slightly",
+      "kind": "word",
+      "start": 4,
+      "end": 12
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 13,
+      "end": 18
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 1.65,
+      "rule": "diminisher",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s044",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 5.65,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.94
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "extremely",
+      "normalized": "extremely",
+      "kind": "word",
+      "start": 4,
+      "end": 13
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 14,
+      "end": 19
+     },
+     {
+      "index": 3,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 19,
+      "end": 20
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 5.4,
+      "rule": "intensifier",
+      "tokenIndex": 2
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "joy selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s045",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.54
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "Great",
+      "normalized": "great",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     },
+     {
+      "index": 3,
+      "value": "work",
+      "normalized": "work",
+      "kind": "word",
+      "start": 15,
+      "end": 19
+     },
+     {
+      "index": 4,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 19,
+      "end": 20
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "!",
+      "emotion": "sadness",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s046",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.54
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 7,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "Great",
+      "normalized": "great",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     },
+     {
+      "index": 4,
+      "value": "work",
+      "normalized": "work",
+      "kind": "word",
+      "start": 15,
+      "end": 19
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "!",
+      "emotion": "sadness",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s047",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "That",
+      "normalized": "that",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     },
+     {
+      "index": 1,
+      "value": "was",
+      "normalized": "was",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "sick",
+      "normalized": "sick",
+      "kind": "word",
+      "start": 9,
+      "end": 13
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s048",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sick",
+      "normalized": "sick",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "of",
+      "normalized": "of",
+      "kind": "word",
+      "start": 9,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "waiting",
+      "normalized": "waiting",
+      "kind": "word",
+      "start": 12,
+      "end": 19
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s049",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’d",
+      "normalized": "i'd",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "an",
+      "normalized": "an",
+      "kind": "word",
+      "start": 9,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "ETA",
+      "normalized": "eta",
+      "kind": "word",
+      "start": 12,
+      "end": 15
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s050",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "grep",
+      "normalized": "grep",
+      "kind": "word",
+      "start": 0,
+      "end": 4
+     },
+     {
+      "index": 1,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 10,
+      "end": 14
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s051",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 2,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     },
+     {
+      "index": 4,
+      "value": "excited",
+      "normalized": "excited",
+      "kind": "word",
+      "start": 13,
+      "end": 20
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     },
+     {
+      "token": "excited",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 4
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s052",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 4,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 7,
+      "end": 10
+     },
+     {
+      "index": 3,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 11,
+      "end": 14
+     },
+     {
+      "index": 4,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 15,
+      "end": 16
+     },
+     {
+      "index": 5,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 17,
+      "end": 19
+     },
+     {
+      "index": 6,
+      "value": "excited",
+      "normalized": "excited",
+      "kind": "word",
+      "start": 20,
+      "end": 27
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     },
+     {
+      "token": "excited",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 6
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s053",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "yay",
+      "normalized": "yay",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "🎉",
+      "normalized": "🎉",
+      "kind": "emoji",
+      "start": 4,
+      "end": 6
+     }
+    ],
+    "evidence": [
+     {
+      "token": "yay",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s054",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "run",
+      "normalized": "run",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "deploy",
+      "normalized": "deploy",
+      "kind": "word",
+      "start": 4,
+      "end": 10
+     },
+     {
+      "index": 2,
+      "value": "🎉",
+      "normalized": "🎉",
+      "kind": "emoji",
+      "start": 11,
+      "end": 13
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s055",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "run",
+      "normalized": "run",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "deploy",
+      "normalized": "deploy",
+      "kind": "word",
+      "start": 4,
+      "end": 10
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s056",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "😭",
+      "normalized": "😭",
+      "kind": "emoji",
+      "start": 0,
+      "end": 2
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s057",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "laughing",
+      "normalized": "laughing",
+      "kind": "word",
+      "start": 4,
+      "end": 12
+     },
+     {
+      "index": 2,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 13,
+      "end": 15
+     },
+     {
+      "index": 3,
+      "value": "hard",
+      "normalized": "hard",
+      "kind": "word",
+      "start": 16,
+      "end": 20
+     },
+     {
+      "index": 4,
+      "value": "😭",
+      "normalized": "😭",
+      "kind": "emoji",
+      "start": 21,
+      "end": 23
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s058",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "like",
+      "normalized": "like",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 7,
+      "end": 10
+     },
+     {
+      "index": 3,
+      "value": "fix",
+      "normalized": "fix",
+      "kind": "word",
+      "start": 11,
+      "end": 14
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s059",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 8,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 1
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "ﬁ",
+      "normalized": "fi",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 7,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "affection selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s060",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "API",
+      "normalized": "api",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "CPU",
+      "normalized": "cpu",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "GPU",
+      "normalized": "gpu",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s061",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "!!!",
+      "normalized": "!!!",
+      "kind": "punctuation",
+      "start": 0,
+      "end": 3
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s062",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "OK",
+      "normalized": "ok",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s063",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 1,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.17
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "hello",
+      "normalized": "hello",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     }
+    ],
+    "evidence": [
+     {
+      "token": "hello",
+      "emotion": "joy",
+      "delta": 1,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s064",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "01",
+      "normalized": "01",
+      "kind": "word",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "30",
+      "normalized": "30",
+      "kind": "word",
+      "start": 3,
+      "end": 5
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s065",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0,
+     "undefined": {
+      "__nonfinite__": "NaN"
+     }
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "constructor",
+      "normalized": "constructor",
+      "kind": "word",
+      "start": 0,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "constructor",
+      "emotion": {
+       "__undefined__": true
+      },
+      "delta": {
+       "__nonfinite__": "NaN"
+      },
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s066",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "valueOf",
+      "normalized": "valueof",
+      "kind": "word",
+      "start": 0,
+      "end": 7
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s067",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 3,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 10,
+      "end": 17
+     },
+     {
+      "index": 3,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 20,
+      "end": 21
+     },
+     {
+      "index": 4,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 22,
+      "end": 24
+     },
+     {
+      "index": 5,
+      "value": "scared",
+      "normalized": "scared",
+      "kind": "word",
+      "start": 25,
+      "end": 31
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     },
+     {
+      "token": "scared",
+      "emotion": "fear",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     }
+    ],
+    "summary": "anger selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s068",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 4,
+     "affection": 0,
+     "sadness": 5,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.83
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "build",
+      "normalized": "build",
+      "kind": "word",
+      "start": 12,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 18,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "broken",
+      "normalized": "broken",
+      "kind": "word",
+      "start": 21,
+      "end": 27
+     },
+     {
+      "index": 6,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 29,
+      "end": 32
+     },
+     {
+      "index": 7,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 33,
+      "end": 36
+     },
+     {
+      "index": 8,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 37,
+      "end": 39
+     },
+     {
+      "index": 9,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 40,
+      "end": 45
+     },
+     {
+      "index": 10,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 46,
+      "end": 49
+     },
+     {
+      "index": 11,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 50,
+      "end": 53
+     },
+     {
+      "index": 12,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 53,
+      "end": 54
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "broken",
+      "emotion": "sadness",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 9
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "sadness selected from 4 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s069",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 4,
+     "affection": 0,
+     "sadness": 5,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.83
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "build",
+      "normalized": "build",
+      "kind": "word",
+      "start": 12,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "is",
+      "normalized": "is",
+      "kind": "word",
+      "start": 18,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "broken",
+      "normalized": "broken",
+      "kind": "word",
+      "start": 21,
+      "end": 27
+     },
+     {
+      "index": 6,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 29,
+      "end": 32
+     },
+     {
+      "index": 7,
+      "value": "she",
+      "normalized": "she",
+      "kind": "word",
+      "start": 33,
+      "end": 36
+     },
+     {
+      "index": 8,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 37,
+      "end": 41
+     },
+     {
+      "index": 9,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 43,
+      "end": 46
+     },
+     {
+      "index": 10,
+      "value": "so",
+      "normalized": "so",
+      "kind": "word",
+      "start": 47,
+      "end": 49
+     },
+     {
+      "index": 11,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 50,
+      "end": 55
+     },
+     {
+      "index": 12,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 56,
+      "end": 59
+     },
+     {
+      "index": 13,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 60,
+      "end": 63
+     },
+     {
+      "index": 14,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 63,
+      "end": 64
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "broken",
+      "emotion": "sadness",
+      "delta": 2,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3.75,
+      "rule": "intensifier",
+      "tokenIndex": 11
+     },
+     {
+      "token": "!",
+      "emotion": "joy",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "sadness selected from 4 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s070",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 2.25,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 8,
+      "end": 11
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "joy",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s071",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "wasn’t",
+      "normalized": "wasn't",
+      "kind": "word",
+      "start": 2,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s072",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "She",
+      "normalized": "she",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "said",
+      "normalized": "said",
+      "kind": "word",
+      "start": 4,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 10,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 14,
+      "end": 21
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "s073",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 3.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 7,
+      "end": 11
+     },
+     {
+      "index": 3,
+      "value": "!",
+      "normalized": "!",
+      "kind": "punctuation",
+      "start": 11,
+      "end": 12
+     },
+     {
+      "index": 4,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 13,
+      "end": 14
+     },
+     {
+      "index": 5,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 15,
+      "end": 17
+     },
+     {
+      "index": 6,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 18,
+      "end": 21
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 6
+     },
+     {
+      "token": "!",
+      "emotion": "sadness",
+      "delta": 0.25,
+      "rule": "punctuation"
+     }
+    ],
+    "summary": "affection selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s074",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "but",
+      "normalized": "but",
+      "kind": "word",
+      "start": 9,
+      "end": 12
+     },
+     {
+      "index": 3,
+      "value": "I’m",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 13,
+      "end": 16
+     },
+     {
+      "index": 4,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 17,
+      "end": 22
+     },
+     {
+      "index": 5,
+      "value": "for",
+      "normalized": "for",
+      "kind": "word",
+      "start": 23,
+      "end": 26
+     },
+     {
+      "index": 6,
+      "value": "you",
+      "normalized": "you",
+      "kind": "word",
+      "start": 27,
+      "end": 30
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     },
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 4
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "s075",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "angry",
+      "normalized": "angry",
+      "kind": "word",
+      "start": 4,
+      "end": 9
+     }
+    ],
+    "evidence": [
+     {
+      "token": "angry",
+      "emotion": "neutral",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "s076",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "😂",
+      "normalized": "😂",
+      "kind": "emoji",
+      "start": 0,
+      "end": 2
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "p001",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 5.4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.9
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "really",
+      "normalized": "really",
+      "kind": "word",
+      "start": 2,
+      "end": 8
+     },
+     {
+      "index": 2,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 9,
+      "end": 13
+     },
+     {
+      "index": 3,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 14,
+      "end": 17
+     },
+     {
+      "index": 4,
+      "value": "restraint",
+      "normalized": "restraint",
+      "kind": "word",
+      "start": 18,
+      "end": 27
+     },
+     {
+      "index": 5,
+      "value": "in",
+      "normalized": "in",
+      "kind": "word",
+      "start": 28,
+      "end": 30
+     },
+     {
+      "index": 6,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 31,
+      "end": 35
+     },
+     {
+      "index": 7,
+      "value": "direction",
+      "normalized": "direction",
+      "kind": "word",
+      "start": 36,
+      "end": 45
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 5.4,
+      "rule": "intensifier",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "p002",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "The",
+      "normalized": "the",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "deployment",
+      "normalized": "deployment",
+      "kind": "word",
+      "start": 4,
+      "end": 14
+     },
+     {
+      "index": 2,
+      "value": "window",
+      "normalized": "window",
+      "kind": "word",
+      "start": 15,
+      "end": 21
+     },
+     {
+      "index": 3,
+      "value": "moved",
+      "normalized": "moved",
+      "kind": "word",
+      "start": 22,
+      "end": 27
+     },
+     {
+      "index": 4,
+      "value": "to",
+      "normalized": "to",
+      "kind": "word",
+      "start": 28,
+      "end": 30
+     },
+     {
+      "index": 5,
+      "value": "01",
+      "normalized": "01",
+      "kind": "word",
+      "start": 31,
+      "end": 33
+     },
+     {
+      "index": 6,
+      "value": "30",
+      "normalized": "30",
+      "kind": "word",
+      "start": 34,
+      "end": 36
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "p003",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "ﬁ",
+      "normalized": "fi",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 2,
+      "end": 6
+     },
+     {
+      "index": 2,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 7,
+      "end": 10
+     },
+     {
+      "index": 3,
+      "value": "restraint",
+      "normalized": "restraint",
+      "kind": "word",
+      "start": 11,
+      "end": 20
+     },
+     {
+      "index": 4,
+      "value": "in",
+      "normalized": "in",
+      "kind": "word",
+      "start": 21,
+      "end": 23
+     },
+     {
+      "index": 5,
+      "value": "this",
+      "normalized": "this",
+      "kind": "word",
+      "start": 24,
+      "end": 28
+     },
+     {
+      "index": 6,
+      "value": "direction",
+      "normalized": "direction",
+      "kind": "word",
+      "start": 29,
+      "end": 38
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "p004",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "The",
+      "normalized": "the",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "deployment",
+      "normalized": "deployment",
+      "kind": "word",
+      "start": 4,
+      "end": 14
+     },
+     {
+      "index": 2,
+      "value": "window",
+      "normalized": "window",
+      "kind": "word",
+      "start": 15,
+      "end": 21
+     },
+     {
+      "index": 3,
+      "value": "moved",
+      "normalized": "moved",
+      "kind": "word",
+      "start": 22,
+      "end": 27
+     },
+     {
+      "index": 4,
+      "value": "to",
+      "normalized": "to",
+      "kind": "word",
+      "start": 28,
+      "end": 30
+     },
+     {
+      "index": 5,
+      "value": "01",
+      "normalized": "01",
+      "kind": "word",
+      "start": 31,
+      "end": 33
+     },
+     {
+      "index": 6,
+      "value": "30",
+      "normalized": "30",
+      "kind": "word",
+      "start": 34,
+      "end": 36
+     },
+     {
+      "index": 7,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 38,
+      "end": 39
+     },
+     {
+      "index": 8,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 40,
+      "end": 42
+     },
+     {
+      "index": 9,
+      "value": "honestly",
+      "normalized": "honestly",
+      "kind": "word",
+      "start": 43,
+      "end": 51
+     },
+     {
+      "index": 10,
+      "value": "relieved",
+      "normalized": "relieved",
+      "kind": "word",
+      "start": 52,
+      "end": 60
+     }
+    ],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "p005",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 2.25,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.38
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I",
+      "normalized": "i",
+      "kind": "word",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "am",
+      "normalized": "am",
+      "kind": "word",
+      "start": 2,
+      "end": 4
+     },
+     {
+      "index": 2,
+      "value": "not",
+      "normalized": "not",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 9,
+      "end": 14
+     },
+     {
+      "index": 4,
+      "value": "about",
+      "normalized": "about",
+      "kind": "word",
+      "start": 15,
+      "end": 20
+     },
+     {
+      "index": 5,
+      "value": "the",
+      "normalized": "the",
+      "kind": "word",
+      "start": 21,
+      "end": 24
+     },
+     {
+      "index": 6,
+      "value": "access",
+      "normalized": "access",
+      "kind": "word",
+      "start": 25,
+      "end": 31
+     },
+     {
+      "index": 7,
+      "value": "change",
+      "normalized": "change",
+      "kind": "word",
+      "start": 32,
+      "end": 38
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "sadness",
+      "delta": 2.25,
+      "rule": "negation",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u001",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "neutral",
+    "confidence": "low",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "neutral",
+     "expression": "serene",
+     "gesture": "composed",
+     "intensity": 0
+    },
+    "tokens": [],
+    "evidence": [],
+    "summary": "No strong emotional evidence; Typelex abstained."
+   }
+  },
+  {
+   "id": "u002",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "👩",
+      "normalized": "👩",
+      "kind": "emoji",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "👩",
+      "normalized": "👩",
+      "kind": "emoji",
+      "start": 3,
+      "end": 5
+     },
+     {
+      "index": 2,
+      "value": "👧",
+      "normalized": "👧",
+      "kind": "emoji",
+      "start": 6,
+      "end": 8
+     },
+     {
+      "index": 3,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 9,
+      "end": 13
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u003",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "👍",
+      "normalized": "👍",
+      "kind": "emoji",
+      "start": 0,
+      "end": 2
+     },
+     {
+      "index": 1,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 5,
+      "end": 10
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u004",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 5,
+      "end": 8
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u005",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "fear",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 3,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "fear",
+     "expression": "uneasy",
+     "gesture": "guarded",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "1️⃣",
+      "normalized": "1️⃣",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "scared",
+      "normalized": "scared",
+      "kind": "word",
+      "start": 4,
+      "end": 10
+     }
+    ],
+    "evidence": [
+     {
+      "token": "scared",
+      "emotion": "fear",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "fear selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u006",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 4,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "❤",
+      "normalized": "❤",
+      "kind": "emoji",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "index": 1,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 3,
+      "end": 7
+     }
+    ],
+    "evidence": [
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "affection selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u007",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 1,
+      "end": 6
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u008",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "אני",
+      "normalized": "אני",
+      "kind": "word",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "index": 1,
+      "value": "שמח",
+      "normalized": "שמח",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 2,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 8,
+      "end": 13
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 2
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u009",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 2,
+      "end": 5
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u010",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "joy",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "joy",
+     "expression": "bright",
+     "gesture": "soft_smile",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "Ｈａｐｐｙ",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "ﬁ",
+      "normalized": "fi",
+      "kind": "word",
+      "start": 6,
+      "end": 7
+     }
+    ],
+    "evidence": [
+     {
+      "token": "Ｈａｐｐｙ",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "joy selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u011",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "affection",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 4,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "affection",
+     "expression": "tender",
+     "gesture": "hand_to_heart",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "https",
+      "normalized": "https",
+      "kind": "word",
+      "start": 0,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "example",
+      "normalized": "example",
+      "kind": "word",
+      "start": 8,
+      "end": 15
+     },
+     {
+      "index": 2,
+      "value": "com",
+      "normalized": "com",
+      "kind": "word",
+      "start": 16,
+      "end": 19
+     },
+     {
+      "index": 3,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 20,
+      "end": 25
+     },
+     {
+      "index": 4,
+      "value": "?",
+      "normalized": "?",
+      "kind": "punctuation",
+      "start": 25,
+      "end": 26
+     },
+     {
+      "index": 5,
+      "value": "love",
+      "normalized": "love",
+      "kind": "word",
+      "start": 26,
+      "end": 30
+     },
+     {
+      "index": 6,
+      "value": "1",
+      "normalized": "1",
+      "kind": "word",
+      "start": 31,
+      "end": 32
+     },
+     {
+      "index": 7,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 33,
+      "end": 36
+     },
+     {
+      "index": 8,
+      "value": "me",
+      "normalized": "me",
+      "kind": "word",
+      "start": 37,
+      "end": 39
+     },
+     {
+      "index": 9,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 40,
+      "end": 43
+     },
+     {
+      "index": 10,
+      "value": "example",
+      "normalized": "example",
+      "kind": "word",
+      "start": 44,
+      "end": 51
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     },
+     {
+      "token": "love",
+      "emotion": "affection",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 5
+     },
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 9
+     }
+    ],
+    "summary": "affection selected from 3 deterministic evidence cues."
+   }
+  },
+  {
+   "id": "u012",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 4,
+      "end": 7
+     },
+     {
+      "index": 1,
+      "value": "true",
+      "normalized": "true",
+      "kind": "word",
+      "start": 10,
+      "end": 14
+     }
+    ],
+    "evidence": [
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     }
+    ],
+    "summary": "sadness selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u013",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "anger",
+    "confidence": "high",
+    "scores": {
+     "neutral": 0,
+     "joy": 0,
+     "affection": 0,
+     "sadness": 0,
+     "anger": 4,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "anger",
+     "expression": "irritated",
+     "gesture": "crossed_arms",
+     "intensity": 0.67
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "I'm",
+      "normalized": "i'm",
+      "kind": "word",
+      "start": 2,
+      "end": 5
+     },
+     {
+      "index": 1,
+      "value": "furious",
+      "normalized": "furious",
+      "kind": "word",
+      "start": 6,
+      "end": 13
+     },
+     {
+      "index": 2,
+      "value": "ok",
+      "normalized": "ok",
+      "kind": "word",
+      "start": 14,
+      "end": 16
+     }
+    ],
+    "evidence": [
+     {
+      "token": "furious",
+      "emotion": "anger",
+      "delta": 4,
+      "rule": "lexicon",
+      "tokenIndex": 1
+     }
+    ],
+    "summary": "anger selected from 1 deterministic evidence cue."
+   }
+  },
+  {
+   "id": "u014",
+   "result": {
+    "engineVersion": "0.1.0-foundation",
+    "emotion": "sadness",
+    "confidence": "medium",
+    "scores": {
+     "neutral": 0,
+     "joy": 3,
+     "affection": 0,
+     "sadness": 3,
+     "anger": 0,
+     "fear": 0,
+     "surprise": 0
+    },
+    "rendering": {
+     "emotion": "sadness",
+     "expression": "pensive",
+     "gesture": "averted_gaze",
+     "intensity": 0.5
+    },
+    "tokens": [
+     {
+      "index": 0,
+      "value": "happy",
+      "normalized": "happy",
+      "kind": "word",
+      "start": 1,
+      "end": 6
+     },
+     {
+      "index": 1,
+      "value": "channel",
+      "normalized": "channel",
+      "kind": "word",
+      "start": 7,
+      "end": 14
+     },
+     {
+      "index": 2,
+      "value": "and",
+      "normalized": "and",
+      "kind": "word",
+      "start": 15,
+      "end": 18
+     },
+     {
+      "index": 3,
+      "value": "sad",
+      "normalized": "sad",
+      "kind": "word",
+      "start": 20,
+      "end": 23
+     },
+     {
+      "index": 4,
+      "value": "bot",
+      "normalized": "bot",
+      "kind": "word",
+      "start": 24,
+      "end": 27
+     }
+    ],
+    "evidence": [
+     {
+      "token": "happy",
+      "emotion": "joy",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 0
+     },
+     {
+      "token": "sad",
+      "emotion": "sadness",
+      "delta": 3,
+      "rule": "lexicon",
+      "tokenIndex": 3
+     }
+    ],
+    "summary": "sadness selected from 2 deterministic evidence cues."
+   }
+  }
+ ]
+}

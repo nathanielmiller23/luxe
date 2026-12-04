@@ -1,0 +1,78 @@
+{
+  "schema": "typelex.baseline-probes/1",
+  "source": "Typelex implementation directive §2 (human-authored by the repository owner). Observed values reproduced against 0.1.0-foundation at 83a009d on 2026-11-30.",
+  "use": "regression seeds only; not evaluation data",
+  "probes": [
+    {
+      "id": "probe.operational-broken",
+      "text": "The build is broken.",
+      "observed": { "emotion": "sadness", "confidence": "medium" },
+      "v1": "Operational statement. Withhold sadness.",
+      "predicate": "notEmotion:sadness"
+    },
+    {
+      "id": "probe.negated-sad",
+      "text": "I’m not sad.",
+      "observed": { "emotion": "joy", "confidence": "medium" },
+      "v1": "Suppress sadness. Joy needs its own affirmative cue.",
+      "predicate": "neitherEmotion:sadness,joy"
+    },
+    {
+      "id": "probe.contraction-wasnt",
+      "text": "I wasn’t happy",
+      "observed": { "emotion": "joy", "confidence": "medium" },
+      "v1": "Recognize the contraction and scope it to “happy.”",
+      "predicate": "notEmotion:joy"
+    },
+    {
+      "id": "probe.reported-fury",
+      "text": "She said “I’m furious.”",
+      "observed": { "emotion": "anger", "confidence": "high" },
+      "v1": "Attribute the quotation to another speaker. Withhold author anger.",
+      "predicate": "notEmotion:anger"
+    },
+    {
+      "id": "probe.cross-clause-exclamation",
+      "text": "I love this! I am sad",
+      "observed": { "emotion": "affection", "confidence": "high", "punctuationAttachedTo": "sadness" },
+      "v1": "Link the punctuation to the first clause’s eligible cue.",
+      "predicate": "punctuationNotAttachedTo:sadness"
+    },
+    {
+      "id": "probe.contrast-tie",
+      "text": "I’m sad, but I’m happy for you.",
+      "observed": { "emotion": "sadness", "confidence": "medium", "tie": "joy 3 = sadness 3, resolved by fixed enum order" },
+      "v1": "Retain both cues. Contrast can change prominence with an explicit trace.",
+      "predicate": "retainsBothNotByEnumOrder:sadness,joy"
+    },
+    {
+      "id": "probe.suppression-reconcile",
+      "text": "not angry",
+      "observed": { "emotion": "neutral", "confidence": "low", "unreconciled": "evidence neutral +2.25 while scores.neutral is 0" },
+      "v1": "Represent suppression honestly. Every nonzero contribution reconciles.",
+      "predicate": "evidenceReconcilesToScores"
+    },
+    {
+      "id": "probe.greeting",
+      "text": "hello",
+      "observed": { "emotion": "joy", "confidence": "low" },
+      "v1": "Bare greeting stays ordinary.",
+      "predicate": "emotion:neutral"
+    },
+    {
+      "id": "probe.standalone-laughter-emoji",
+      "text": "😂",
+      "observed": { "emotion": "neutral", "confidence": "low", "evidenceCount": 0 },
+      "v1": "Support a curated laughter reading for the standalone emoji, subject to validation.",
+      "predicate": null,
+      "predicateNote": "Conditional in the directive (subject to validation), so not machine-gated in Slice 0."
+    },
+    {
+      "id": "probe.prototype-key",
+      "text": "constructor",
+      "observed": { "emotion": "neutral", "confidence": "low", "extraScoreKey": "undefined", "nonFiniteDelta": true },
+      "v1": "Lookups use own keys. Scores have exactly seven finite entries on every input.",
+      "predicate": "sevenFiniteScores"
+    }
+  ]
+}

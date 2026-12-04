@@ -1,0 +1,32 @@
+{
+  "name": "luxe-chat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A restrained communication workspace powered by deterministic affect analysis.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @luxe/chat",
+    "demo": "node scripts/demo.mjs",
+    "build": "npm run build --workspace @luxe/typelex && npm run build --workspace @luxe/ui && npm run build --workspace @luxe/chat",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "storybook": "npm run storybook --workspace @luxe/ui",
+    "build-storybook": "npm run build-storybook --workspace @luxe/ui",
+    "a11y:storybook": "npm run a11y --workspace @luxe/ui",
+    "lint:css": "stylelint \"packages/ui/src/**/*.css\"",
+    "baseline:typelex": "npm run baseline --workspace @luxe/typelex",
+    "bench:typelex": "npm run bench --workspace @luxe/typelex --",
+    "eval:typelex": "npm run eval --workspace @luxe/typelex --",
+    "parity:typelex": "npm run parity --workspace @luxe/typelex --"
+  },
+  "devDependencies": {
+    "stylelint": "^16.0.0"
+  }
+}

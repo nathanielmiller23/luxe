@@ -1,0 +1,28 @@
+name = "luxe-chat-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RoomDurableObject"
+
+[[durable_objects.bindings]]
+name = "DIRECTORY"
+class_name = "DirectoryDurableObject"
+
+# SQLite-backed storage: the only backend available to new Cloudflare accounts (and the only one
+# on the Free plan). The classes use the key-value API, which SQLite-backed objects support.
+# This repository has never been deployed, so switching v1 from `new_classes` is safe.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDurableObject", "DirectoryDurableObject"]
+
+# ALLOWED_ORIGINS (comma-separated exact origins, e.g. "https://luxe.example") lists the
+# chat app origins a browser may call this Worker from. It isn't a secret. Set it for a
+# deployment with [vars] ALLOWED_ORIGINS = "..." or `wrangler deploy --var`. Unset refuses every
+# cross-origin browser request (src/cors.ts). Local `wrangler dev` reads it from .dev.vars.
+
+# JOIN_TOKEN_SECRET is a secret, not a var — it is intentionally absent here.
+# For local `wrangler dev`, copy .dev.vars.example to .dev.vars (gitignored)
+# and fill in any value. For a real deployment, the repository owner sets it
+# with `wrangler secret put JOIN_TOKEN_SECRET` — see README.md.

@@ -1,0 +1,1244 @@
+@layer luxe-reset, luxe-tokens, luxe-components, luxe-theme-quiet;
+
+@layer luxe-tokens {
+  /* stylelint-disable color-no-hex -- this is the one place raw color values are allowed to
+     exist at all: every other rule in this file must reference these tokens, never a literal
+     hex value, which `npm run lint:css` enforces automatically outside this block. */
+  :root {
+    --luxe-canvas: #08090a;
+    --luxe-surface-1: #0e1012;
+    --luxe-surface-2: #14171a;
+    --luxe-surface-3: #1b1f23;
+    --luxe-line: #2a2f34;
+    --luxe-line-strong: #626970;
+    --luxe-text: #e8e5de;
+    --luxe-text-muted: #969b9f;
+    /*
+     * Corrected 2026-11-30 (Iteration 1): the previous value (#686e73) measured 3.21–3.86:1
+     * against the four approved surfaces, failing WCAG 2.2 AA's 4.5:1 normal-text minimum even
+     * though this token is used for 11–12px metadata (timestamps, counters, trace values).
+     * #81888e is the same hue scaled to clear 4.5:1 on the hardest surface (surface-3, 4.61:1)
+     * while staying visibly darker than --luxe-text-muted. See docs/design/critique/.
+     */
+    --luxe-text-faint: #81888e;
+    --luxe-brass: #b7a06a;
+    --luxe-focus: #f1d58a;
+    --luxe-success: #73a982;
+    --luxe-warning: #c59a5d;
+    --luxe-danger: #c97878;
+    --luxe-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --luxe-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    /* Numeric spacing scale (DESIGN_STANDARDS.md §4.1) — unchanged. */
+    --luxe-space-1: 4px;
+    --luxe-space-2: 8px;
+    --luxe-space-3: 12px;
+    --luxe-space-4: 16px;
+    --luxe-space-5: 24px;
+    --luxe-space-6: 32px;
+    --luxe-space-7: 48px;
+    --luxe-space-8: 64px;
+
+    /*
+     * Semantic spacing aliases (Iteration 1, Addendum A.3). These name the *relationship* the
+     * numeric scale value communicates, so a reviewer can tell "same object" apart from
+     * "different object" at the call site instead of re-deriving it from a bare pixel value.
+     * Every alias resolves to an already-approved scale value; none introduces a new raw size.
+     */
+    --luxe-space-inline: var(--luxe-space-2);   /* icon+label, label+value, related metadata */
+    --luxe-space-record: var(--luxe-space-3);   /* within one message: header → body → footer */
+    --luxe-space-group: var(--luxe-space-4);    /* adjacent message records, inspector blocks */
+    --luxe-space-section: var(--luxe-space-5);  /* independent component groups */
+    --luxe-space-structural: var(--luxe-space-6); /* major functional sections */
+
+    /* Motion vocabulary (Iteration 1, Addendum A.8) — replaces ad hoc 140ms/ease literals. */
+    --luxe-motion-fast: 120ms;
+    --luxe-motion-base: 160ms;
+    --luxe-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Type scale (DESIGN_STANDARDS §3.6): the only font sizes. Weights 400/500/600 (§3.5). */
+    --luxe-text-12: 12px;
+    --luxe-text-14: 14px;
+    --luxe-text-16: 16px;
+    --luxe-text-20: 20px;
+    --luxe-text-24: 24px;
+    --luxe-text-32: 32px;
+    --luxe-text-40: 40px;
+    --luxe-weight-regular: 400;
+    --luxe-weight-medium: 500;
+    --luxe-weight-semibold: 600;
+    /* Line heights: labels, UI copy, and reading text (body 1.45–1.65, §3.3). */
+    --luxe-leading-tight: 1.3;
+    --luxe-leading-ui: 1.5;
+    --luxe-leading-reading: 1.6;
+
+    /* Shape (§5.1–5.3): square by default, 2px for compact controls, 4px at most for containers. */
+    --luxe-radius-none: 0;
+    --luxe-radius-control: 2px;
+    --luxe-radius-container: 4px;
+    /* Binary status indicators only (§5.2): badges and their dots. */
+    --luxe-radius-status: 999px;
+    --luxe-border-width: 1px;
+    --luxe-border-emphasis: 2px;
+
+    /* Focus (§6.4) and targets (§6.3). */
+    --luxe-focus-width: 2px;
+    --luxe-focus-offset: 2px;
+    --luxe-target-min: 44px;
+
+    /* Stacking for the floating surfaces §5.6 allows. */
+    --luxe-layer-menu: 20;
+    --luxe-layer-tooltip: 30;
+    --luxe-layer-dialog: 40;
+    --luxe-layer-toast: 50;
+
+    /*
+     * Breakpoints. Media queries can't read custom properties, so these record the values the
+     * queries below use (also exported as LUXE_BREAKPOINTS from breakpoints.ts):
+     * compact ≤ 760px (one column, drawer navigation), medium 761–1160px (navigation and
+     * conversation), wide ≥ 1161px (all three columns).
+     */
+    --luxe-breakpoint-compact-max: 760px;
+    --luxe-breakpoint-wide-min: 1161px;
+
+    /*
+     * The widest the conversation gets (top bar, messages, composer). In a wider window it stays
+     * this wide and sits in the middle of its column, with equal space on both sides, instead of
+     * pushing each timestamp further from its message. Text inside stays left-aligned (§4.4).
+     */
+    --luxe-measure-conversation: 1120px;
+  }
+  /* stylelint-enable color-no-hex */
+}
+
+@layer luxe-reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  button, textarea, input { font: inherit; }
+  button { color: inherit; }
+}
+
+@layer luxe-components {
+  /*
+   * Applied to every score, count, timestamp, and character counter (Iteration 1, Addendum A.9)
+   * so digits occupy fixed-width cells and a changing value never reflows its neighbors.
+   */
+  .luxe-numeric {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .luxe-story-canvas {
+    min-height: 100vh;
+    min-width: min(100vw, 960px);
+    padding: 48px;
+    color: var(--luxe-text);
+    background: var(--luxe-canvas);
+    font-family: var(--luxe-font-sans);
+  }
+
+  .luxe-kicker {
+    color: var(--luxe-text-muted);
+    font: 500 var(--luxe-text-12)/1.3 var(--luxe-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .luxe-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--luxe-radius-control);
+    font-size: var(--luxe-text-14);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--luxe-motion-fast) var(--luxe-motion-ease), background-color var(--luxe-motion-fast) var(--luxe-motion-ease), border-color var(--luxe-motion-fast) var(--luxe-motion-ease), opacity var(--luxe-motion-fast) var(--luxe-motion-ease), transform var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  /* Pressed: every control gives under the pointer (1px down, §7.3), then comes back. */
+  .luxe-button:active:not(:disabled),
+  .luxe-icon-button:active:not(:disabled),
+  .luxe-switch__control:active:not(:disabled),
+  .luxe-mobile-nav-trigger:active,
+  .luxe-mobile-drawer__close:active { transform: translateY(1px); }
+  .luxe-button:focus-visible,
+  .luxe-room-item:focus-visible,
+  .luxe-composer textarea:focus-visible,
+  .luxe-typelex-override__select:focus-visible,
+  .luxe-field__input:focus-visible,
+  .luxe-choice__option:has(input:focus-visible),
+  .luxe-analysis-disclosure__trigger:focus-visible,
+  .luxe-trace-list__row:focus-visible,
+  .luxe-mobile-drawer__backdrop:focus-visible,
+  .luxe-mobile-nav-trigger:focus-visible,
+  .luxe-message__emotion-trigger:focus-visible,
+  .luxe-mobile-drawer__close:focus-visible {
+    outline: var(--luxe-focus-width) solid var(--luxe-focus);
+    outline-offset: var(--luxe-focus-offset);
+  }
+  .luxe-button:disabled { cursor: not-allowed; opacity: 0.45; }
+  .luxe-button--primary { color: var(--luxe-canvas); background: var(--luxe-text); }
+  .luxe-button--primary:hover:not(:disabled) { background: var(--luxe-focus); }
+  .luxe-button--primary:active:not(:disabled) { background: var(--luxe-brass); }
+  .luxe-button--quiet { color: var(--luxe-text); border-color: var(--luxe-line-strong); background: transparent; }
+  .luxe-button--quiet:hover:not(:disabled) { background: var(--luxe-surface-3); }
+  .luxe-button--quiet:active:not(:disabled) { border-color: var(--luxe-text-muted); background: var(--luxe-surface-2); }
+  .luxe-button--danger { color: var(--luxe-canvas); background: var(--luxe-danger); }
+  /* Controls are never below the 14px step (§3.4: controls at least 13px; §3.6 scale). */
+  .luxe-button--small { min-height: 44px; padding: 0 12px; font-size: var(--luxe-text-14); }
+  .luxe-button--full { width: 100%; }
+
+  .luxe-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 28px;
+    padding: 4px 8px;
+    border: 1px solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-status);
+    color: var(--luxe-text-muted);
+    background: transparent;
+    font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .luxe-badge__dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  /* Text and dot only, no pill: a status that sits in a bar next to other text. */
+  .luxe-badge--plain { padding: 0; border: 0; }
+  /*
+   * Live status (Luxe Classic only; the Quiet theme turns it off). Only the dot moves: it dims
+   * and returns, and a ring leaves it, once every two seconds. It repeats for as long as the
+   * status holds, which is the one exception to §7.4 (see DESIGN_STANDARDS.md §7.6): it animates
+   * only opacity and a transform under 4px (§7.3), the words still carry the status (§7.1), and
+   * reduced motion stops it (§7.5).
+   */
+  .luxe-badge--live .luxe-badge__dot { animation: luxe-live-dot 2s ease-in-out infinite; }
+  .luxe-badge--live .luxe-badge__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    animation: luxe-live-ring 2s var(--luxe-motion-ease) infinite;
+  }
+  @keyframes luxe-live-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  @keyframes luxe-live-ring {
+    0% { opacity: 0.9; transform: scale(1); }
+    60%, 100% { opacity: 0; transform: scale(2.3); }
+  }
+  .luxe-badge--accent { color: var(--luxe-brass); border-color: var(--luxe-brass); }
+  .luxe-badge--success { color: var(--luxe-success); border-color: var(--luxe-success); }
+  .luxe-badge--warning { color: var(--luxe-warning); border-color: var(--luxe-warning); }
+
+  .luxe-surface {
+    border: 1px solid var(--luxe-line);
+    border-radius: var(--luxe-radius-control);
+    background: var(--luxe-surface-1);
+  }
+  .luxe-surface--raised { border-color: var(--luxe-line-strong); background: var(--luxe-surface-2); }
+  .luxe-surface--inset { background: var(--luxe-canvas); }
+
+  .luxe-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .luxe-brand__sigil {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--luxe-brass);
+    color: var(--luxe-brass);
+    font: 600 var(--luxe-text-12)/1 var(--luxe-font-mono);
+    letter-spacing: 0.04em;
+  }
+  .luxe-brand__copy { display: grid; gap: 4px; }
+  .luxe-brand__copy strong { font-size: var(--luxe-text-16); font-weight: 600; letter-spacing: 0.02em; }
+  .luxe-brand__copy small { color: var(--luxe-text-muted); font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+
+  .luxe-emotion-meter { display: grid; gap: 16px; }
+  .luxe-emotion-meter__header,
+  .luxe-emotion-meter__reading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .luxe-emotion-meter__confidence { color: var(--luxe-text-muted); font: 500 var(--luxe-text-12)/1.3 var(--luxe-font-mono); }
+  .luxe-emotion-meter__reading strong { font-size: var(--luxe-text-24); font-weight: 500; }
+  .luxe-emotion-meter__reading span { color: var(--luxe-brass); font: 500 var(--luxe-text-14)/1 var(--luxe-font-mono); }
+  .luxe-emotion-meter__track { overflow: hidden; height: 4px; background: var(--luxe-surface-3); }
+  .luxe-emotion-meter__track span { display: block; height: 100%; background: var(--luxe-brass); transition: width var(--luxe-motion-fast) var(--luxe-motion-ease); }
+  .luxe-emotion-meter > small { color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+
+  /*
+   * Unified assembly (Iteration 1.1): previously the label, textarea, button, and meta row were
+   * four visually separate pieces with no shared boundary. One bordered box now contains all
+   * of them; the label stays visible (not hidden behind a placeholder) per
+   * DESIGN_STANDARDS.md §10.4, but is compact so it doesn't compete with the input.
+   */
+  .luxe-composer {
+    display: grid;
+    gap: var(--luxe-space-inline);
+    padding: 12px 16px 16px;
+    border: 1px solid var(--luxe-line);
+    border-radius: var(--luxe-radius-control);
+    background: var(--luxe-surface-1);
+  }
+  .luxe-composer__label {
+    color: var(--luxe-text-muted);
+    font: 500 var(--luxe-text-12)/1.3 var(--luxe-font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .luxe-composer__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+  .luxe-composer textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 12px;
+    resize: vertical;
+    border: 1px solid var(--luxe-line);
+    border-radius: var(--luxe-radius-control);
+    outline: 0;
+    color: var(--luxe-text);
+    background: var(--luxe-canvas);
+    font-size: var(--luxe-text-16);
+    line-height: 1.5;
+    transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-composer textarea:hover { border-color: var(--luxe-text-muted); }
+  .luxe-composer textarea::placeholder { color: var(--luxe-text-faint); }
+  .luxe-composer__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 8px; border-top: 1px solid var(--luxe-line); color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+  /* The keyboard hint is an instruction, so it's never text-faint (§2.6). The count sits right. */
+  .luxe-composer__count { margin-left: auto; }
+  .luxe-composer__emotion { color: var(--luxe-brass); }
+  /*
+   * Three count states, each paired with the number itself (never color alone, per
+   * DESIGN_STANDARDS.md §2.4): normal (inherited text-faint), near limit, at limit.
+   */
+  .luxe-composer__count--near-limit { color: var(--luxe-warning); }
+  .luxe-composer__count--limit { color: var(--luxe-danger); font-weight: 500; }
+
+  .luxe-room-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-left-width: 2px;
+    border-radius: 0;
+    color: var(--luxe-text-muted);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--luxe-motion-fast) var(--luxe-motion-ease), background-color var(--luxe-motion-fast) var(--luxe-motion-ease), border-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-room-item:hover { color: var(--luxe-text); background: var(--luxe-surface-2); }
+  .luxe-room-item:active { background: var(--luxe-surface-3); }
+  .luxe-room-item--active { color: var(--luxe-text); border-left-color: var(--luxe-brass); background: var(--luxe-surface-2); }
+  .luxe-room-item__code { color: var(--luxe-text-faint); font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-room-item--active .luxe-room-item__code { color: var(--luxe-brass); }
+  .luxe-room-item__copy { display: grid; gap: 4px; }
+  .luxe-room-item__copy strong { font-size: var(--luxe-text-14); font-weight: 500; }
+  .luxe-room-item__copy small { color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1.3 var(--luxe-font-mono); }
+  .luxe-room-item__count,
+  .luxe-room-item__state { color: var(--luxe-text-muted); font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+
+  /*
+   * Compacted 2026-12 (Iteration 1.1): was 24px top/bottom padding and a 16px gap, then grew
+   * further when a full bordered "Analyze this message" button was added to the footer. The
+   * button is gone (see .luxe-message__emotion-trigger below) and the padding/gap now use the
+   * "record" semantic spacing token, bringing a single-line message to roughly 106px instead of
+   * the ~172px it reached with the button.
+   */
+  /*
+   * 2026-12-03: the gap between the header, text, and reading is 8px (was 12px), and the row has
+   * 16px on the right as well as the left, so the time doesn't sit against the row's edge.
+   */
+  .luxe-message {
+    display: grid;
+    gap: var(--luxe-space-inline);
+    padding: var(--luxe-space-record) 16px;
+    border-top: 1px solid var(--luxe-line);
+    border-left: 2px solid transparent;
+  }
+  .luxe-message[data-current-user] { border-left-color: var(--luxe-brass); background: var(--luxe-surface-1); }
+  .luxe-message[data-inspected] { background: var(--luxe-surface-2); }
+  .luxe-message__header { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+  .luxe-message__sequence { color: var(--luxe-brass); font: 500 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+  /*
+   * Experimental Comic Chat faces. The face sits in the sequence column above the number. The
+   * marker is taken out of the header row, so the row keeps its height and the face uses the
+   * empty gutter beside the message text. Drawn at 1.5× (30×39) rather than the original 20×26,
+   * which was hard to read beside 16px text: it still fits the 32px column, and on a 2× screen
+   * every source pixel lands on exactly 3×3 device pixels, so the edges stay crisp.
+   */
+  .luxe-message[data-face] { position: relative; }
+  .luxe-message__marker { position: absolute; top: var(--luxe-space-record); left: 16px; display: grid; justify-items: start; gap: var(--luxe-space-1); }
+  .luxe-message[data-face] .luxe-message__header::before { content: ""; }
+  .luxe-comic-face { display: block; width: 30px; height: 39px; }
+  .luxe-comic-face__fill { fill: var(--luxe-text); }
+  .luxe-comic-face__ink { fill: var(--luxe-canvas); }
+  .luxe-message__identity { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .luxe-message__identity strong { color: var(--luxe-text); font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-message__identity span,
+  .luxe-message time { color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+  .luxe-message p { max-width: 70ch; margin: 0 0 0 44px; color: var(--luxe-text); font-size: var(--luxe-text-16); line-height: 1.5; overflow-wrap: anywhere; }
+  .luxe-message footer { display: flex; align-items: center; gap: 8px; margin-left: 44px; color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-message footer strong { color: var(--luxe-text-muted); font-weight: 500; }
+  /* Not in the room yet (waiting for a connection, or sending): the footer says so in words; the
+     muted text and plain left rule are a second cue, not the only one. */
+  .luxe-message[data-delivery] p { color: var(--luxe-text-muted); }
+  .luxe-message[data-delivery] .luxe-message__sequence { color: var(--luxe-text-faint); }
+  .luxe-message[data-delivery][data-current-user] { border-left-color: var(--luxe-line-strong); }
+  /*
+   * The Typelex label itself is the inspection control (replaces a separate full-size button,
+   * which was pushing message height to ~172px). The visible box stays text-sized; ::after
+   * expands the actual hit area to the 44px minimum without affecting layout or neighbors.
+   */
+  .luxe-message__emotion-trigger {
+    position: relative;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--luxe-text-muted);
+    font: inherit;
+    font-size: var(--luxe-text-14);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  /*
+   * Fixed 2026-12-01: was `inset: -14px -8px`, which gave a 39–40px-tall hit area (and under
+   * 44px wide for a short label). Now always at least 44×44 (§6.3), centered on the label.
+   */
+  .luxe-message__emotion-trigger::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100% + 16px, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .luxe-message__emotion-trigger:hover,
+  .luxe-message__emotion-trigger[aria-pressed="true"] { color: var(--luxe-brass); }
+
+  .luxe-presence { display: flex; align-items: center; gap: 8px; color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-presence__indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--luxe-success); }
+  .luxe-presence strong { color: var(--luxe-text); font-weight: 500; }
+  .luxe-presence__names { color: var(--luxe-text); max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /*
+   * Form fields (rooms, display name). Labels are always visible (§10.4), errors are words
+   * plus a border (§2.4), inputs keep a 44px target and a 3:1 boundary.
+   */
+  .luxe-field { display: grid; gap: 8px; min-width: 0; }
+  .luxe-field__label { color: var(--luxe-text); font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-field__input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: var(--luxe-canvas);
+    font: inherit;
+    font-size: var(--luxe-text-16);
+    transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-field__input:hover { border-color: var(--luxe-text-muted); }
+  .luxe-field--error .luxe-field__input { border-color: var(--luxe-danger); }
+  /* Hints and errors are instructions (§3.4), so they're on the 14px step. */
+  .luxe-field__hint { color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.4; }
+  .luxe-field__error { color: var(--luxe-danger); font-size: var(--luxe-text-14); line-height: 1.4; }
+
+  .luxe-choice { display: grid; gap: var(--luxe-space-inline); margin: 0; padding: 0; border: 0; }
+  .luxe-choice__option { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px; border: 1px solid var(--luxe-line); border-radius: var(--luxe-radius-control); cursor: pointer; }
+  .luxe-choice__option { transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease), background-color var(--luxe-motion-fast) var(--luxe-motion-ease); }
+  .luxe-choice__option:hover { border-color: var(--luxe-line-strong); }
+  .luxe-choice__option:active { background: var(--luxe-surface-3); }
+  .luxe-choice__option:has(input:checked) { border-color: var(--luxe-brass); background: var(--luxe-surface-2); }
+  .luxe-choice__option input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--luxe-brass); }
+  .luxe-choice__option span { display: grid; gap: 4px; }
+  .luxe-choice__option strong { font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-choice__option small { color: var(--luxe-text-muted); font-size: var(--luxe-text-12); line-height: 1.4; }
+
+  .luxe-room-form { display: grid; gap: var(--luxe-space-group); max-width: 480px; padding: var(--luxe-space-section) 0; }
+  .luxe-room-form__lede { margin: 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-room-form__error { margin: 0; padding: 12px; border: 1px solid var(--luxe-danger); border-radius: var(--luxe-radius-control); color: var(--luxe-text); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-room-form__actions { display: flex; flex-wrap: wrap; gap: var(--luxe-space-inline); }
+
+  .luxe-name-form { display: grid; gap: var(--luxe-space-inline); }
+
+  /* Room management (owners and moderators). Sections are separated by a rule, not boxes. */
+  .luxe-manage { display: grid; gap: var(--luxe-space-section); max-width: 640px; padding: var(--luxe-space-section) 0; }
+  .luxe-manage__section { display: grid; gap: var(--luxe-space-group); padding-top: var(--luxe-space-section); border-top: 1px solid var(--luxe-line); }
+  .luxe-manage__section h3 { margin: 0; color: var(--luxe-text); font-size: var(--luxe-text-16); font-weight: 600; }
+  .luxe-manage__note { margin: 0; max-width: 64ch; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-manage__result { margin: 0; padding: 12px; border: 1px solid var(--luxe-success); border-radius: var(--luxe-radius-control); color: var(--luxe-text); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-participant-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .luxe-participant { display: flex; flex-wrap: wrap; align-items: center; gap: var(--luxe-space-inline) var(--luxe-space-group); min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--luxe-line); }
+  .luxe-participant:last-child { border-bottom: 0; }
+  .luxe-participant__name { flex: 1 1 12ch; min-width: 0; color: var(--luxe-text); font-size: var(--luxe-text-14); overflow-wrap: anywhere; }
+  .luxe-participant__note { color: var(--luxe-text-muted); }
+  .luxe-participant__role { color: var(--luxe-text-muted); font-size: var(--luxe-text-12); }
+  .luxe-participant__actions { display: flex; flex-wrap: wrap; gap: var(--luxe-space-inline); }
+  .luxe-audit-list { display: grid; gap: var(--luxe-space-inline); margin: 0; padding: 0; list-style: none; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-audit-list time { color: var(--luxe-text-muted); font-size: var(--luxe-text-12); }
+  .luxe-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--luxe-space-inline); }
+  .luxe-confirm__prompt { color: var(--luxe-text); font-size: var(--luxe-text-14); }
+  .luxe-message__moderation { margin-left: auto; }
+  .luxe-name-form .luxe-button { justify-self: start; }
+
+  /* Reserves one line, so the composer doesn't move when someone starts or stops typing. */
+  .luxe-typing { min-height: 18px; margin: 0; color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/18px var(--luxe-font-mono); }
+
+  .luxe-score-matrix { display: grid; gap: 12px; }
+  .luxe-score-matrix__row { display: grid; grid-template-columns: 64px minmax(48px, 1fr) 40px; align-items: center; gap: 8px; color: var(--luxe-text-faint); }
+  .luxe-score-matrix__row[data-active] { color: var(--luxe-text); }
+  .luxe-score-matrix__row > span { font-size: var(--luxe-text-12); text-transform: capitalize; }
+  .luxe-score-matrix__row > strong { font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono); text-align: right; }
+  .luxe-score-matrix__track { height: 2px; background: var(--luxe-line); }
+  .luxe-score-matrix__track i { display: block; height: 100%; background: var(--luxe-text-faint); }
+  .luxe-score-matrix__row[data-active] .luxe-score-matrix__track i { background: var(--luxe-brass); }
+
+  .luxe-trace-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .luxe-trace-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 8px; align-items: center; gap: 8px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--luxe-line); }
+  .luxe-trace-list li > span { color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-trace-list li div { display: grid; gap: 4px; }
+  .luxe-trace-list strong { font-size: var(--luxe-text-12); font-weight: 500; }
+  .luxe-trace-list small { color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+  /*
+   * Changed 2026-12 (Iteration 1.1): previously success/danger (green/red) colored this by
+   * delta sign, implying a positive contribution is a "good" outcome — but a positive
+   * contribution to anger or fear is not a positive outcome. Direction is now shown by shape
+   * (filled vs. outline), not a valence color; the adjoining text already states the sign and
+   * emotion in words, so this dot never carries meaning alone.
+   */
+  .luxe-trace-list__mark { width: 6px; height: 6px; border-radius: 50%; background: var(--luxe-text-faint); }
+  .luxe-trace-list__mark--positive { background: var(--luxe-brass); }
+  .luxe-trace-list__mark--negative { background: transparent; border: 1px solid var(--luxe-text-muted); }
+  .luxe-trace-list__empty { color: var(--luxe-text-muted); font-size: var(--luxe-text-12); }
+
+  /* Interactive trace row (Addendum A.6 — evidence-to-source selection). */
+  .luxe-trace-list__row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 8px;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 4px;
+    border: 0;
+    border-radius: var(--luxe-radius-control);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  /*
+   * Fixed 2026-12 (Iteration 1.1): this previously only reset padding/border/min-height, so the
+   * <li> stayed a 3-column grid (24px/1fr/8px) from the base `.luxe-trace-list li` rule above,
+   * with the button as its sole, auto-placed child — CSS Grid auto-placement gives an
+   * unpositioned item exactly one cell, so the button (and its own nested 3-column layout) was
+   * being squeezed into the first 24px column instead of the full row width. `display: block`
+   * removes the outer grid constraint entirely so the button's own grid can use the full width.
+   */
+  .luxe-trace-list li:has(.luxe-trace-list__row) { display: block; padding: 0; border-bottom: 1px solid var(--luxe-line); min-height: 0; }
+  .luxe-trace-list__row:hover { background: var(--luxe-surface-2); }
+  .luxe-trace-list__row[data-selected] { background: var(--luxe-surface-2); }
+  .luxe-trace-list__row[data-selected] strong { color: var(--luxe-brass); }
+  .luxe-trace-list__row > span { color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-trace-list__row div { display: grid; gap: 4px; }
+
+  .luxe-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+  .luxe-section-heading > div:first-child { display: grid; gap: 8px; }
+  .luxe-section-heading h2 { margin: 0; font-size: var(--luxe-text-24); font-weight: 500; line-height: 1.2; }
+
+  /* Typelex tiered disclosure (Addendum A.5) */
+  .luxe-analysis-target { display: flex; align-items: baseline; gap: var(--luxe-space-inline); }
+  .luxe-analysis-target strong { font-size: var(--luxe-text-14); font-weight: 600; text-transform: capitalize; }
+
+  .luxe-analysis-summary { margin: 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-12); line-height: 1.6; }
+
+  .luxe-evidence-explanation { margin: 0; color: var(--luxe-text); font-size: var(--luxe-text-14); line-height: 1.6; }
+  .luxe-evidence-explanation--empty { color: var(--luxe-text-muted); }
+
+  .luxe-evidence-excerpt { margin: 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.6; }
+  .luxe-evidence-excerpt__mark {
+    background: color-mix(in srgb, var(--luxe-brass) 28%, transparent);
+    color: var(--luxe-text);
+    border-bottom: 2px solid var(--luxe-brass);
+    padding: 0 2px;
+    font-weight: 500;
+  }
+  .luxe-evidence-excerpt__mark--related {
+    background: transparent;
+    border-bottom: 2px dashed var(--luxe-brass);
+    font-weight: 400;
+  }
+
+  .luxe-analysis-disclosure { display: grid; gap: 8px; }
+  .luxe-analysis-disclosure__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--luxe-radius-control);
+    background: transparent;
+    color: var(--luxe-text-muted);
+    font: 500 var(--luxe-text-14)/1.3 var(--luxe-font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-analysis-disclosure__trigger:hover { color: var(--luxe-text); }
+  .luxe-analysis-disclosure__chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-analysis-disclosure__chevron[data-open] { transform: rotate(-135deg); }
+  .luxe-analysis-disclosure__content { display: grid; gap: 16px; }
+
+  .luxe-typelex-glance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--luxe-space-inline) var(--luxe-space-group);
+    padding: 12px 16px;
+    border: 1px solid var(--luxe-line);
+    border-radius: var(--luxe-radius-control);
+    background: var(--luxe-surface-1);
+  }
+  .luxe-typelex-glance__emotion { font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-typelex-glance__intensity { color: var(--luxe-brass); font: 500 var(--luxe-text-12)/1 var(--luxe-font-mono); }
+  .luxe-typelex-glance__actions { display: flex; flex-wrap: wrap; gap: var(--luxe-space-inline); margin-left: auto; }
+
+  /*
+   * A reader's override (R5, DESIGN_STANDARDS §9.6). The select keeps a 44px target and a
+   * 3:1 boundary (line-strong), and shares the standard focus ring.
+   */
+  /* min-width 0: a long option label must not widen the inspector column. */
+  .luxe-typelex-override { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--luxe-space-inline); min-width: 0; padding-top: var(--luxe-space-group); border-top: 1px solid var(--luxe-line); }
+  .luxe-typelex-override__label { font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-typelex-override__select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    text-overflow: ellipsis;
+    padding: 8px 12px;
+    border: 1px solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: var(--luxe-canvas);
+    font: inherit;
+    font-size: var(--luxe-text-16);
+    transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-typelex-override__select:hover { border-color: var(--luxe-text-muted); }
+  .luxe-typelex-override__note { margin: 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-typelex-override__note strong { color: var(--luxe-text); }
+  .luxe-typelex-override .luxe-button { justify-self: start; }
+
+  .luxe-typelex-inspector { display: grid; gap: var(--luxe-space-section); }
+
+  /* Mobile channel drawer (Addendum A.7) */
+  .luxe-mobile-drawer { position: fixed; inset: 0; z-index: 20; display: grid; }
+  .luxe-mobile-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--luxe-canvas) 72%, transparent);
+    cursor: pointer;
+  }
+  .luxe-mobile-drawer__panel {
+    position: relative;
+    width: min(320px, 85vw);
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 16px;
+    border-right: 1px solid var(--luxe-line);
+    background: var(--luxe-surface-1);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .luxe-mobile-drawer__close {
+    align-self: flex-end;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    margin-bottom: -8px;
+    border: 1px solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    background: transparent;
+    color: var(--luxe-text-muted);
+    font-size: var(--luxe-text-14);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .luxe-mobile-drawer__close:hover { color: var(--luxe-text); background: var(--luxe-surface-3); }
+
+  /* Empty / restricted room (Addendum A.13) */
+  .luxe-empty-room {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    padding: 48px 0;
+    color: var(--luxe-text-muted);
+  }
+  .luxe-empty-room p { margin: 0; max-width: 56ch; font-size: var(--luxe-text-14); line-height: 1.6; }
+
+
+  .luxe-app {
+    min-height: 100vh;
+    color: var(--luxe-text);
+    background: var(--luxe-canvas);
+    font-family: var(--luxe-font-sans);
+  }
+  /*
+   * Conversation-first rebalance (Iteration 1, R2): the sidebar is narrower (232px → 208px) and
+   * the inspector column defaults to a slim 56px disclosure rail rather than a permanently open
+   * 320px panel, giving the thread the width that used to go to always-visible chrome. Opening
+   * the disclosure (an explicit, user-triggered action — see TypelexGlance/AnalysisDisclosure)
+   * widens the column back to 320px; this is a deliberate, user-initiated resize, not the kind
+   * of incidental layout shift Addendum A.10 warns against.
+   */
+  /*
+   * Iteration 1.1: the inspector column no longer reserves 56px for a persistent collapsed
+   * rail (removed — see LuxeChatDemo.tsx). The grid is two columns by default and only grows a
+   * third, 320px column when `.luxe-app__inspector` is actually present in the DOM.
+   */
+  /*
+   * App shell (2026-12-03). The conversation column is exactly as tall as the window: the top bar
+   * and the composer stay put, and the messages scroll between them (`.luxe-app__scroll`). The
+   * page itself no longer scrolls, so nothing is cut off under a sticky composer and a room
+   * always opens at its newest message. Short windows are the exception: see the
+   * `max-height: 640px` block at the end of this layer.
+   */
+  .luxe-app__grid {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    min-height: 100vh;
+    transition: grid-template-columns var(--luxe-motion-base) var(--luxe-motion-ease);
+  }
+  .luxe-app__grid:has(.luxe-app__inspector) {
+    grid-template-columns: 208px minmax(0, 1fr) 320px;
+  }
+  /*
+   * Every scrolling region scrolls up and down only. `overflow: auto` on both axes let a trackpad
+   * or a touch-surface mouse pull the region sideways and spring back, even with nothing to
+   * scroll to; `overflow-x: hidden` takes the sideways axis away.
+   */
+  .luxe-app__sidebar,
+  .luxe-app__inspector {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--luxe-line-strong) transparent;
+    background: var(--luxe-surface-1);
+  }
+  .luxe-app__sidebar { display: flex; flex-direction: column; gap: var(--luxe-space-section); padding: 24px 16px; border-right: 1px solid var(--luxe-line); }
+  .luxe-app__sidebar > * { flex: none; }
+  .luxe-app__sidebar-section { display: grid; gap: var(--luxe-space-group); }
+  .luxe-app__sidebar-nav { display: grid; }
+  .luxe-app__sidebar-note { margin: 0; color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+  .luxe-app__share-code { margin: var(--luxe-space-inline) 0 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: 1.5; }
+  .luxe-app__manage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--luxe-space-inline) var(--luxe-space-group); }
+  .luxe-app__share-code strong { color: var(--luxe-text); font-family: var(--luxe-font-mono); }
+  .luxe-app__sidebar-footer { display: grid; gap: var(--luxe-space-inline); margin-top: auto; padding-top: var(--luxe-space-section); border-top: 1px solid var(--luxe-line); }
+  .luxe-app__identity { display: grid; gap: 4px; }
+  .luxe-app__identity strong { font-size: var(--luxe-text-14); font-weight: 600; }
+  .luxe-app__identity span { color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1.3 var(--luxe-font-mono); }
+  .luxe-app__identity small { color: var(--luxe-success); font: 400 var(--luxe-text-12)/1.4 var(--luxe-font-mono); }
+
+  .luxe-mobile-nav-trigger {
+    display: none;
+    align-items: center;
+    gap: var(--luxe-space-inline);
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    background: transparent;
+    color: var(--luxe-text);
+    font-size: var(--luxe-text-14);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .luxe-mobile-nav-trigger:hover { background: var(--luxe-surface-3); }
+
+  /*
+   * `--luxe-app-inline` is the space on each side of the conversation: the gutter, or more once
+   * the column is wider than the conversation measure, which centres the top bar, the messages,
+   * and the composer as one column. Each of them applies it as padding, so their rules (the top
+   * bar's bottom border, the composer's top border) still run the full width of the column.
+   */
+  .luxe-app__main {
+    --luxe-app-gutter: 32px;
+    --luxe-app-inline: max(var(--luxe-app-gutter), calc((100% - var(--luxe-measure-conversation)) / 2));
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+  .luxe-app__main > * { flex: none; }
+  .luxe-app__main > .luxe-status-banner { margin: var(--luxe-space-3) var(--luxe-app-inline) 0; }
+  /* Everything under the top bar: the scrolling content, then the composer. */
+  .luxe-app__main > .luxe-app__view { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+  /*
+   * The one scrolling region, up and down only. Its scrollbar is at the column's edge, and the
+   * space for it is always reserved, so the messages are the same width in every room and line
+   * up with the top bar and the composer. `--luxe-scrollbar` is that reserved width (0 where
+   * scrollbars overlay the content); the app sets it from the element.
+   */
+  .luxe-app__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-left: var(--luxe-app-inline);
+    padding-right: max(0px, calc(var(--luxe-app-inline) - var(--luxe-scrollbar, 0px)));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--luxe-line-strong) transparent;
+  }
+  .luxe-app__scroll:focus-visible { outline: var(--luxe-focus-width) solid var(--luxe-focus); outline-offset: calc(-1 * var(--luxe-focus-width)); }
+  /*
+   * With a mouse or a trackpad the app gives the region its own soft ends: `.luxe-app__scroll-body`
+   * moves a few pixels past the first or the newest message and settles back (§7.7). The
+   * browser's own edge effect is off there so the two never stack. On a touch screen the
+   * browser's effect is the only one.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .luxe-app__scroll { overscroll-behavior: none; }
+  }
+  /*
+   * Opening a room or a form: the new content fades in over 160ms, moving 4px (§7.2–7.3). The
+   * top bar and the composer don't animate. The loading placeholder waits 320ms first, so a
+   * room that loads quickly never shows it.
+   */
+  .luxe-app__enter { animation: luxe-enter var(--luxe-motion-base) var(--luxe-motion-ease); }
+  .luxe-app__loading { padding: var(--luxe-space-section) 0; max-width: 480px; animation: luxe-enter var(--luxe-motion-base) var(--luxe-motion-ease) 320ms backwards; }
+  @keyframes luxe-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .luxe-app__topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--luxe-space-structural); min-height: 64px; padding-inline: var(--luxe-app-inline); border-bottom: 1px solid var(--luxe-line); }
+  .luxe-app__room-title { display: grid; gap: 4px; }
+  .luxe-app__room-title h1 { margin: 0; font-size: var(--luxe-text-20); font-weight: 600; line-height: 1.2; }
+  /* The room's name isn't known yet (the list is loading): hold the space, show nothing. */
+  .luxe-app__room-title h1[data-pending] { opacity: 0; }
+  .luxe-app__room-title span { color: var(--luxe-text-muted); font: 400 var(--luxe-text-12)/1.3 var(--luxe-font-mono); text-transform: uppercase; }
+  .luxe-app__topbar-meta { display: flex; align-items: center; gap: var(--luxe-space-group); }
+
+  /*
+   * Demoted and compacted (R2): was a 32px-heading, 48px-vertical-padding block with a
+   * permanently visible "Typelex active" badge duplicating the topbar's connection badge. Now a
+   * single compact line so it stops competing with the thread for vertical rhythm.
+   */
+  .luxe-app__context { display: grid; gap: var(--luxe-space-inline); max-width: 760px; padding: var(--luxe-space-record) 0; }
+  .luxe-app__context h2 { max-width: 680px; margin: 0; font-size: var(--luxe-text-20); font-weight: 400; line-height: 1.3; }
+
+  .luxe-app__thread { display: grid; }
+  /*
+   * Always at the bottom of the window, on every width: it's the last row of the shell, under
+   * the scrolling messages, so it never covers them (was `position: sticky` over a scrolling
+   * page). `env(safe-area-inset-bottom)` keeps it clear of a home indicator / gesture bar on
+   * notched devices.
+   */
+  .luxe-app__composer {
+    display: grid;
+    flex: none;
+    gap: var(--luxe-space-record);
+    padding: var(--luxe-space-inline) var(--luxe-app-inline) calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--luxe-line-strong);
+    background: var(--luxe-canvas);
+  }
+
+  .luxe-app__inspector { display: flex; flex-direction: column; gap: var(--luxe-space-section); padding: var(--luxe-space-section); border-left: 1px solid var(--luxe-line); }
+  .luxe-app__version { margin-top: auto; color: var(--luxe-text-faint); font: 400 var(--luxe-text-12)/1.6 var(--luxe-font-mono); }
+
+  @media (max-width: 1160px) {
+    .luxe-app__grid:has(.luxe-app__inspector) { grid-template-columns: 208px minmax(0, 1fr); }
+    .luxe-app__inspector { position: static; grid-column: 1 / -1; height: auto; border-top: 1px solid var(--luxe-line); border-left: 0; }
+    .luxe-app__main { --luxe-app-gutter: 24px; }
+  }
+
+  @media (max-width: 760px) {
+    .luxe-story-canvas { min-width: 0; padding: 24px; }
+    .luxe-app__grid { display: block; }
+    .luxe-mobile-nav-trigger { display: inline-flex; flex-shrink: 0; }
+    .luxe-app__sidebar { display: none; }
+    .luxe-app__main { --luxe-app-gutter: 16px; }
+    /*
+     * Fixed 2026-12 (Iteration 1.1): at 375px the topbar's three children (nav trigger, room
+     * title, status badge) wrapped onto multiple lines because the mandatory 32px
+     * (--luxe-space-structural) gap left too little room for the title text. The title now
+     * truncates with an ellipsis and absorbs the squeeze instead of every sibling wrapping.
+     */
+    .luxe-app__topbar { min-height: 64px; gap: var(--luxe-space-inline); flex-wrap: nowrap; }
+    .luxe-app__room-title { min-width: 0; }
+    .luxe-app__room-title h1,
+    .luxe-app__room-title span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .luxe-app__topbar-meta { flex-shrink: 0; }
+    .luxe-app__topbar-meta .luxe-presence { display: none; }
+    .luxe-message { padding-inline: 8px; }
+    .luxe-message p,
+    .luxe-message footer { margin-left: 0; }
+    /* The text spans the full width here, so the face sits in the header row, beside the number. */
+    .luxe-message[data-face] .luxe-message__header { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+    .luxe-message[data-face] .luxe-message__header::before { content: none; }
+    .luxe-message__marker { position: static; grid-auto-flow: column; align-items: center; gap: var(--luxe-space-2); }
+    /* One line for the reading, one for its two controls: the sticky composer stays short. */
+    .luxe-typelex-glance { padding: 8px 12px; }
+    .luxe-typelex-glance__actions { width: 100%; margin-left: 0; }
+    .luxe-composer__body { grid-template-columns: 1fr; }
+    .luxe-composer__body .luxe-button { width: 100%; }
+    /* Three lines of text instead of four: the messages get the height back. */
+    .luxe-composer textarea { min-height: 56px; }
+    /* Keyboard shortcuts don't apply to touch keyboards, so the hint is hidden here. */
+    .luxe-composer__meta span:first-child { display: none; }
+    .luxe-composer__meta:has(> span:only-child) { display: none; }
+    .luxe-composer__count { margin-left: 0; }
+  }
+
+  /*
+   * Iteration 1 primitives. Square or 2px corners, 1px borders, no shadow or blur; floating
+   * surfaces (tooltip, menu, dialog, toast) only where they must float (§5.6).
+   */
+  .luxe-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .luxe-field__input--invalid { border-color: var(--luxe-danger); }
+  .luxe-field__textarea { min-height: calc(var(--luxe-target-min) * 2); padding-block: var(--luxe-space-2); line-height: var(--luxe-leading-ui); resize: vertical; }
+  .luxe-field__select { appearance: auto; cursor: pointer; }
+
+  .luxe-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: var(--luxe-border-width) solid var(--luxe-line); }
+  .luxe-divider--strong { border-top-color: var(--luxe-line-strong); }
+
+  .luxe-switch { display: flex; align-items: center; gap: var(--luxe-space-3); }
+  .luxe-switch__control {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--luxe-space-2);
+    min-width: var(--luxe-target-min);
+    min-height: var(--luxe-target-min);
+    padding: 0 var(--luxe-space-2);
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-switch__control:hover { border-color: var(--luxe-text-muted); }
+  .luxe-switch__control:disabled { color: var(--luxe-text-muted); border-color: var(--luxe-line); cursor: not-allowed; }
+  .luxe-switch__track { position: relative; width: 32px; height: 16px; border: var(--luxe-border-width) solid var(--luxe-line-strong); border-radius: var(--luxe-radius-control); }
+  .luxe-switch__thumb { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; background: var(--luxe-text-muted); transition: background-color var(--luxe-motion-fast) var(--luxe-motion-ease); }
+  .luxe-switch__control[aria-checked="true"] .luxe-switch__track { border-color: var(--luxe-brass); }
+  .luxe-switch__control[aria-checked="true"] .luxe-switch__thumb { left: auto; right: 2px; background: var(--luxe-brass); }
+  .luxe-switch__state { min-width: 3ch; font-size: var(--luxe-text-14); }
+  .luxe-switch__text { display: grid; gap: var(--luxe-space-1); min-width: 0; }
+  .luxe-switch__label { color: var(--luxe-text); font-size: var(--luxe-text-14); font-weight: var(--luxe-weight-semibold); }
+
+  .luxe-tooltip { position: relative; display: inline-flex; }
+  .luxe-tooltip__bubble {
+    position: absolute;
+    left: 50%;
+    z-index: var(--luxe-layer-tooltip);
+    bottom: calc(100% + var(--luxe-space-2));
+    width: max-content;
+    max-width: 32ch;
+    padding: var(--luxe-space-1) var(--luxe-space-2);
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: var(--luxe-surface-3);
+    font-size: var(--luxe-text-14);
+    line-height: var(--luxe-leading-tight);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .luxe-tooltip__bubble[data-placement="bottom"] { top: calc(100% + var(--luxe-space-2)); bottom: auto; }
+  .luxe-tooltip__bubble[hidden] { display: none; }
+
+  .luxe-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--luxe-target-min);
+    height: var(--luxe-target-min);
+    padding: 0;
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color var(--luxe-motion-fast) var(--luxe-motion-ease), background-color var(--luxe-motion-fast) var(--luxe-motion-ease);
+  }
+  .luxe-icon-button:hover { border-color: var(--luxe-text-muted); background: var(--luxe-surface-3); }
+  .luxe-icon-button:disabled { color: var(--luxe-text-muted); border-color: var(--luxe-line); background: transparent; cursor: not-allowed; }
+  .luxe-icon-button--danger { color: var(--luxe-danger); }
+  .luxe-icon-button__icon { display: inline-grid; place-items: center; width: 16px; height: 16px; font-size: var(--luxe-text-16); line-height: 1; }
+  .luxe-icon-button:focus-visible,
+  .luxe-switch__control:focus-visible,
+  .luxe-menu__item:focus-visible,
+  .luxe-dialog__close:focus-visible,
+  .luxe-toast__dismiss:focus-visible { outline: var(--luxe-focus-width) solid var(--luxe-focus); outline-offset: var(--luxe-focus-offset); }
+
+  .luxe-dialog {
+    width: min(480px, calc(100vw - 2 * var(--luxe-space-4)));
+    max-height: calc(100vh - 2 * var(--luxe-space-4));
+    padding: var(--luxe-space-5);
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-container);
+    color: var(--luxe-text);
+    background: var(--luxe-surface-1);
+  }
+  .luxe-dialog[open] { display: grid; gap: var(--luxe-space-group); }
+  .luxe-dialog::backdrop { background: color-mix(in srgb, var(--luxe-canvas) 80%, transparent); }
+  .luxe-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--luxe-space-group); }
+  .luxe-dialog__header h2 { margin: 0; font-size: var(--luxe-text-20); font-weight: var(--luxe-weight-semibold); line-height: var(--luxe-leading-tight); }
+  .luxe-dialog__description { margin: 0; color: var(--luxe-text-muted); font-size: var(--luxe-text-14); line-height: var(--luxe-leading-ui); }
+  .luxe-dialog__close,
+  .luxe-toast__dismiss {
+    min-width: var(--luxe-target-min);
+    min-height: var(--luxe-target-min);
+    padding: 0 var(--luxe-space-3);
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: transparent;
+    font-size: var(--luxe-text-14);
+    cursor: pointer;
+  }
+  .luxe-dialog__close:hover,
+  .luxe-toast__dismiss:hover { background: var(--luxe-surface-3); }
+
+  .luxe-menu { position: relative; display: inline-block; }
+  .luxe-menu__list {
+    position: absolute;
+    top: calc(100% + var(--luxe-space-1));
+    left: 0;
+    z-index: var(--luxe-layer-menu);
+    display: grid;
+    min-width: 200px;
+    padding: var(--luxe-space-1) 0;
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    background: var(--luxe-surface-2);
+  }
+  .luxe-menu__item {
+    min-height: var(--luxe-target-min);
+    padding: 0 var(--luxe-space-4);
+    border: 0;
+    color: var(--luxe-text);
+    background: transparent;
+    font-size: var(--luxe-text-14);
+    text-align: left;
+    cursor: pointer;
+  }
+  .luxe-menu__item:hover,
+  .luxe-menu__item:focus-visible { background: var(--luxe-surface-3); }
+  .luxe-menu__item:disabled { color: var(--luxe-text-muted); cursor: not-allowed; background: transparent; }
+  .luxe-menu__item--danger { color: var(--luxe-danger); }
+
+  .luxe-skeleton { display: grid; gap: var(--luxe-space-2); }
+  .luxe-skeleton__line { display: block; height: var(--luxe-space-4); border-radius: var(--luxe-radius-control); background: var(--luxe-surface-2); }
+  .luxe-skeleton__line[data-last] { width: 60%; }
+
+  .luxe-spinner { display: inline-flex; align-items: center; gap: var(--luxe-space-2); color: var(--luxe-text-muted); font-size: var(--luxe-text-14); }
+  .luxe-spinner__mark { width: 12px; height: 12px; border: var(--luxe-border-emphasis) solid var(--luxe-brass); border-radius: var(--luxe-radius-control); }
+
+  .luxe-status-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--luxe-space-2) var(--luxe-space-4);
+    padding: var(--luxe-space-2) var(--luxe-space-4);
+    border: var(--luxe-border-width) solid var(--luxe-line-strong);
+    border-radius: var(--luxe-radius-control);
+    color: var(--luxe-text);
+    background: var(--luxe-surface-2);
+    font-size: var(--luxe-text-14);
+    line-height: var(--luxe-leading-ui);
+  }
+  .luxe-status-banner[data-tone="success"] { border-color: var(--luxe-success); }
+  .luxe-status-banner[data-tone="warning"] { border-color: var(--luxe-warning); }
+  .luxe-status-banner[data-tone="danger"] { border-color: var(--luxe-danger); }
+
+  .luxe-toast-region { position: fixed; right: var(--luxe-space-4); bottom: var(--luxe-space-4); z-index: var(--luxe-layer-toast); display: grid; gap: var(--luxe-space-2); max-width: min(400px, calc(100vw - 2 * var(--luxe-space-4))); }
+  .luxe-toast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--luxe-space-2) var(--luxe-space-3); padding: var(--luxe-space-2) var(--luxe-space-2) var(--luxe-space-2) var(--luxe-space-4); border: var(--luxe-border-width) solid var(--luxe-line-strong); border-radius: var(--luxe-radius-control); color: var(--luxe-text); background: var(--luxe-surface-2); font-size: var(--luxe-text-14); }
+  .luxe-toast[data-tone="success"] { border-color: var(--luxe-success); }
+  .luxe-toast[data-tone="danger"] { border-color: var(--luxe-danger); }
+  .luxe-toast__text { flex: 1 1 16ch; }
+
+  .luxe-developer-trace { display: grid; gap: var(--luxe-space-1); margin: 0; font-size: var(--luxe-text-12); }
+  .luxe-developer-trace > div { display: grid; grid-template-columns: 8ch minmax(0, 1fr); gap: var(--luxe-space-2); }
+  .luxe-developer-trace dt { color: var(--luxe-text-muted); }
+  .luxe-developer-trace dd { margin: 0; color: var(--luxe-text); font-family: var(--luxe-font-mono); overflow-wrap: anywhere; }
+
+  /*
+   * A short window (200% zoom on a laptop is about 450 CSS px tall) has no room for a fixed top
+   * bar and composer around the messages (§10.8, §6.10), so the shell is off: the column is as
+   * tall as its content and the page scrolls, composer included.
+   */
+  @media (max-height: 640px) {
+    .luxe-app__main { height: auto; min-height: 100vh; padding-bottom: var(--luxe-app-gutter); }
+    .luxe-app__main > .luxe-app__view { flex: none; }
+    .luxe-app__scroll { padding-right: var(--luxe-app-inline); overflow: visible; scrollbar-gutter: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    .luxe-app__grid { transition: none; }
+  }
+}
+
+/*
+ * Luxe Quiet theme (the default since 2026-12-03; Luxe Classic is selectable). Applies when
+ * <html data-luxe-theme="quiet">, which the app sets unless the reader chose Classic. It adapts a pass by the unslop skill (Damir Sokolovsky,
+ * @heydamir, https://github.com/heydamir/unslop, CC BY 4.0) within every rule in
+ * docs/DESIGN_STANDARDS.md: the approved palette unchanged, 0–2px radii, 44px targets, the
+ * focus ring, the type and spacing scales. What changes is the chrome: sentence-case sans labels
+ * instead of tracked uppercase mono, weights 400–500, single-line navigation, brass kept to the
+ * selection and the reading, a plain-text status instead of a pill, and no layout animation.
+ * See docs/design/THEMES.md. It never adds a token: every value is an approved token or scale step.
+ */
+@layer luxe-theme-quiet {
+  /* Type (§3.6 scale 12/14/16/20/24/32/40; §3.4 metadata ≥11, controls ≥13; §3.7–8). */
+  :root[data-luxe-theme="quiet"] .luxe-kicker,
+  :root[data-luxe-theme="quiet"] .luxe-composer__label,
+  :root[data-luxe-theme="quiet"] .luxe-analysis-disclosure__trigger,
+  :root[data-luxe-theme="quiet"] .luxe-app__room-title span {
+    color: var(--luxe-text-muted);
+    font: 500 var(--luxe-text-12)/1.4 var(--luxe-font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root[data-luxe-theme="quiet"] .luxe-analysis-disclosure__trigger { font-size: var(--luxe-text-14); }
+  :root[data-luxe-theme="quiet"] .luxe-badge {
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    font: 400 var(--luxe-text-14)/1 var(--luxe-font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  /* The status is plain text here, with nothing to pulse. */
+  :root[data-luxe-theme="quiet"] .luxe-badge--live .luxe-badge__dot,
+  :root[data-luxe-theme="quiet"] .luxe-badge--live .luxe-badge__dot::after { animation: none; }
+  :root[data-luxe-theme="quiet"] .luxe-badge--success { color: var(--luxe-text-muted); }
+  :root[data-luxe-theme="quiet"] .luxe-badge--success .luxe-badge__dot { background: var(--luxe-success); }
+
+  /* Metadata on the 12px step. Identifiers, times, and counts stay mono (§3.2). */
+  :root[data-luxe-theme="quiet"] .luxe-brand__copy small,
+  :root[data-luxe-theme="quiet"] .luxe-emotion-meter__confidence,
+  :root[data-luxe-theme="quiet"] .luxe-emotion-meter > small,
+  :root[data-luxe-theme="quiet"] .luxe-composer__meta,
+  :root[data-luxe-theme="quiet"] .luxe-room-item__code,
+  :root[data-luxe-theme="quiet"] .luxe-room-item__copy small,
+  :root[data-luxe-theme="quiet"] .luxe-room-item__count,
+  :root[data-luxe-theme="quiet"] .luxe-room-item__state,
+  :root[data-luxe-theme="quiet"] .luxe-message__sequence,
+  :root[data-luxe-theme="quiet"] .luxe-message__identity span,
+  :root[data-luxe-theme="quiet"] .luxe-message time,
+  :root[data-luxe-theme="quiet"] .luxe-message footer,
+  :root[data-luxe-theme="quiet"] .luxe-presence,
+  :root[data-luxe-theme="quiet"] .luxe-score-matrix__row > strong,
+  :root[data-luxe-theme="quiet"] .luxe-trace-list li > span,
+  :root[data-luxe-theme="quiet"] .luxe-trace-list small,
+  :root[data-luxe-theme="quiet"] .luxe-trace-list__row > span,
+  :root[data-luxe-theme="quiet"] .luxe-app__version { font-size: var(--luxe-text-12); }
+  :root[data-luxe-theme="quiet"] .luxe-app__sidebar-note,
+  :root[data-luxe-theme="quiet"] .luxe-app__identity small,
+  :root[data-luxe-theme="quiet"] .luxe-composer__meta,
+  :root[data-luxe-theme="quiet"] .luxe-presence { font-family: var(--luxe-font-sans); font-size: var(--luxe-text-12); }
+  /* Controls and instructions on the 14px step. */
+  :root[data-luxe-theme="quiet"] .luxe-evidence-explanation,
+  :root[data-luxe-theme="quiet"] .luxe-typelex-override__label,
+  :root[data-luxe-theme="quiet"] .luxe-typelex-override__note,
+  :root[data-luxe-theme="quiet"] .luxe-mobile-drawer__close,
+  :root[data-luxe-theme="quiet"] .luxe-mobile-nav-trigger { font-size: var(--luxe-text-14); }
+  :root[data-luxe-theme="quiet"] .luxe-button--small { font-size: var(--luxe-text-14); }
+
+  /* Weights 400–500 for hierarchy; size and color carry the rest. */
+  :root[data-luxe-theme="quiet"] .luxe-button,
+  :root[data-luxe-theme="quiet"] .luxe-message__identity strong,
+  :root[data-luxe-theme="quiet"] .luxe-app__room-title h1,
+  :root[data-luxe-theme="quiet"] .luxe-app__identity strong,
+  :root[data-luxe-theme="quiet"] .luxe-typelex-glance__emotion,
+  :root[data-luxe-theme="quiet"] .luxe-field__label,
+  :root[data-luxe-theme="quiet"] .luxe-choice__option strong,
+  :root[data-luxe-theme="quiet"] .luxe-typelex-override__label,
+  :root[data-luxe-theme="quiet"] .luxe-analysis-target strong,
+  :root[data-luxe-theme="quiet"] .luxe-brand__copy strong { font-weight: 500; letter-spacing: 0; }
+  :root[data-luxe-theme="quiet"] .luxe-app__room-title h1 { font-size: var(--luxe-text-20); }
+  :root[data-luxe-theme="quiet"] .luxe-app__context h2 { color: var(--luxe-text-muted); font-size: var(--luxe-text-16); line-height: 1.5; }
+  :root[data-luxe-theme="quiet"] .luxe-section-heading h2 { font-weight: 400; }
+  :root[data-luxe-theme="quiet"] .luxe-emotion-meter__reading strong { font-weight: 400; }
+
+  /* Navigation: single-line rows at the 44px minimum (§6.3), 4px apart, on the 8px grid. */
+  @media (min-width: 761px) {
+    :root[data-luxe-theme="quiet"] .luxe-app__grid { grid-template-columns: 256px minmax(0, 1fr); }
+    :root[data-luxe-theme="quiet"] .luxe-app__grid:has(.luxe-app__inspector) { grid-template-columns: 256px minmax(0, 1fr); }
+  }
+  @media (min-width: 1161px) {
+    :root[data-luxe-theme="quiet"] .luxe-app__grid:has(.luxe-app__inspector) { grid-template-columns: 256px minmax(0, 1fr) 352px; }
+  }
+  :root[data-luxe-theme="quiet"] .luxe-app__sidebar { gap: var(--luxe-space-section); padding: 24px 16px; }
+  :root[data-luxe-theme="quiet"] .luxe-app__sidebar-section { gap: var(--luxe-space-inline); }
+  :root[data-luxe-theme="quiet"] .luxe-app__sidebar-nav { gap: 4px; }
+  :root[data-luxe-theme="quiet"] .luxe-room-item {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  :root[data-luxe-theme="quiet"] .luxe-room-item__copy { gap: 0; }
+  :root[data-luxe-theme="quiet"] .luxe-room-item__copy strong { font-weight: 400; }
+  :root[data-luxe-theme="quiet"] .luxe-room-item--active .luxe-room-item__copy strong { font-weight: 500; }
+
+  /* Brass for the selection and the reading only (§2.2): off the sequence numbers. */
+  :root[data-luxe-theme="quiet"] .luxe-message__sequence { color: var(--luxe-text-faint); }
+  :root[data-luxe-theme="quiet"] .luxe-message[data-current-user] { border-left-color: var(--luxe-line-strong); }
+
+  /* The composer is one surface: its 3:1 border (line-strong) is the input's boundary (§2.5). */
+  :root[data-luxe-theme="quiet"] .luxe-composer { border-color: var(--luxe-line-strong); }
+  :root[data-luxe-theme="quiet"] .luxe-composer textarea { min-height: 64px; padding: 4px 0; border: 0; background: transparent; }
+  :root[data-luxe-theme="quiet"] .luxe-composer textarea:hover { border: 0; }
+  :root[data-luxe-theme="quiet"] .luxe-composer:hover { border-color: var(--luxe-text-muted); }
+  :root[data-luxe-theme="quiet"] .luxe-typelex-glance { padding: 0; border: 0; background: transparent; }
+
+  /* Evidence reads as a quotation: a 1px rule, not a nested surface (§4.6). */
+  :root[data-luxe-theme="quiet"] .luxe-evidence-excerpt { padding-left: 16px; border-left: 1px solid var(--luxe-line-strong); color: var(--luxe-text); font-size: var(--luxe-text-16); line-height: 1.5; }
+
+  /* Motion (§7.3): only color, opacity, border color, and small transforms animate. */
+  :root[data-luxe-theme="quiet"] .luxe-app__grid { transition: none; }
+}

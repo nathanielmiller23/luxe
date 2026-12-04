@@ -1,0 +1,4 @@
+JOIN_TOKEN_SECRET=local-dev-only-change-me
+# Exact origins (comma-separated) allowed to call the Worker from a browser: the chat app's
+# origin. Unset or empty refuses every cross-origin browser request.
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000

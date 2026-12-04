@@ -1,0 +1,21 @@
+{
+  "name": "@luxe/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/worker-smoke.mjs"
+  },
+  "dependencies": {
+    "@luxe/protocol": "0.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "typescript": "7.0.2",
+    "vitest": "^3.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

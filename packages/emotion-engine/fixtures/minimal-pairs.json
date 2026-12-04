@@ -1,0 +1,35 @@
+{
+  "schema": "typelex.minimal-pairs/1",
+  "use": "Functional regression and ablation description only. Not evaluation data: no expectation here is a human annotation, so no pass count is a quality figure (G1–G8 stay unverified).",
+  "provenance": "Every member is a directive item in smoke.json (origin \"directive\"), referenced by ID. Each expectation restates what the cited directive section says about that text. `knownGap` marks a stated expectation the current engine does not meet. It is reported, never hidden.",
+  "grammar": {
+    "expect": "expressed:<label> (primary) | abstained | abstained:<reason> | mixed:<label>,<label> | not:<label> (rendered emotion is not <label>)",
+    "exact": "optional { support: { <label>: units }, intensity: units } (units = value × 100)",
+    "relation": "optional { lower: id, higher: id, on: \"intensity\" }"
+  },
+  "cases": [
+    { "id": "mp.s1-joy", "ref": "§1 joy", "members": [{ "item": "s004", "expect": "expressed:joy" }, { "item": "s003", "expect": "abstained" }] },
+    { "id": "mp.s1-sadness", "ref": "§1 sadness, §2", "members": [{ "item": "s006", "expect": "expressed:sadness" }, { "item": "s007", "expect": "abstained" }] },
+    { "id": "mp.s1-affection", "ref": "§1 affection, §5.2, §8", "members": [{ "item": "s017", "expect": "expressed:affection" }, { "item": "s005", "expect": "abstained" }] },
+    { "id": "mp.s52-worried", "ref": "§5.2 en.fear.worried.self", "members": [{ "item": "s012", "expect": "expressed:fear" }, { "item": "s013", "expect": "abstained" }] },
+    { "id": "mp.s52-miss", "ref": "§5.2 en.affection.miss_you", "members": [{ "item": "s014", "expect": "expressed:affection" }, { "item": "s015", "expect": "abstained" }] },
+    { "id": "mp.s52-so", "ref": "§5.2 en.style.so", "members": [{ "item": "s018", "expect": "expressed:joy" }, { "item": "s019", "expect": "abstained" }] },
+    { "id": "mp.s8-furious-quoted", "ref": "§6, §8", "members": [{ "item": "s036", "expect": "expressed:anger" }, { "item": "s037", "expect": "abstained:quoted_or_reported" }] },
+    { "id": "mp.s8-nervous-addressee", "ref": "§5.3, §8", "members": [{ "item": "s038", "expect": "expressed:fear" }, { "item": "s024", "expect": "abstained" }] },
+    { "id": "mp.s8-sad-negated", "ref": "§8", "members": [{ "item": "s039", "expect": "expressed:sadness" }, { "item": "s040", "expect": "abstained:negated" }] },
+    { "id": "mp.s8-negated-then-thrilled", "ref": "§8", "members": [{ "item": "s041", "expect": "expressed:joy" }, { "item": "s040", "expect": "abstained:negated" }] },
+    { "id": "mp.s8-diminished", "ref": "§8", "members": [{ "item": "s043", "expect": "expressed:joy" }, { "item": "s042", "expect": "expressed:joy" }], "relation": { "lower": "s043", "higher": "s042", "on": "intensity" } },
+    { "id": "mp.s8-intensified", "ref": "§8", "members": [{ "item": "s042", "expect": "expressed:joy" }, { "item": "s044", "expect": "expressed:joy" }], "relation": { "lower": "s042", "higher": "s044", "on": "intensity" } },
+    { "id": "mp.s8-exclamation-clause", "ref": "§8, §2", "members": [{ "item": "s045", "expect": "expressed:sadness" }, { "item": "s046", "expect": "expressed:sadness" }], "relation": { "lower": "s045", "higher": "s046", "on": "intensity" } },
+    { "id": "mp.s8-sick", "ref": "§8", "members": [{ "item": "s047", "expect": "abstained" }, { "item": "s048", "expect": "expressed:anger" }] },
+    { "id": "mp.s8-love-conventional", "ref": "§8", "members": [{ "item": "s049", "expect": "abstained" }, { "item": "s017", "expect": "expressed:affection" }] },
+    { "id": "mp.s8-love-protected", "ref": "§8", "members": [{ "item": "s050", "expect": "abstained:protected_content" }, { "item": "s017", "expect": "expressed:affection" }] },
+    { "id": "mp.s8-mixed-vs-other", "ref": "§8", "members": [{ "item": "s051", "expect": "mixed:joy,sadness" }, { "item": "s052", "expect": "expressed:joy" }] },
+    { "id": "mp.s8-party-celebrates", "ref": "§8", "members": [{ "item": "s053", "expect": "expressed:joy" }, { "item": "s054", "expect": "abstained:weak" }] },
+    { "id": "mp.s8-party-weak", "ref": "§8", "members": [{ "item": "s054", "expect": "abstained:weak" }, { "item": "s055", "expect": "abstained:ordinary" }] },
+    { "id": "mp.s8-crying-laughing", "ref": "§8", "members": [{ "item": "s056", "expect": "abstained" }, { "item": "s057", "expect": "expressed:joy" }] },
+    { "id": "mp.s8-never-anger", "ref": "§8, §5.3 incongruity", "members": [{ "item": "s058", "expect": "not:anger" }, { "item": "s026", "expect": "not:anger" }] },
+    { "id": "mp.s3-other-experiencer", "ref": "§3", "members": [{ "item": "s010", "expect": "expressed:joy" }] },
+    { "id": "mp.s54-worked-trace", "ref": "§5.4", "members": [{ "item": "s031", "expect": "expressed:joy", "exact": { "support": { "joy": 300 }, "intensity": 55 } }, { "item": "s032", "expect": "expressed:joy", "exact": { "support": { "joy": 250 }, "intensity": 45 } }], "relation": { "lower": "s032", "higher": "s031", "on": "intensity" } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "engineVersion": "0.1.0-foundation",
+  "sourceRepository": "nathanielmiller23/luxe-chat",
+  "sourceCommit": "83a009db905f236475d8cd712cbe73672e33f7f3",
+  "sourcePath": "packages/emotion-engine/src/",
+  "frozenOn": "2026-11-30",
+  "note": "Byte-for-byte copy of the shipped foundation engine. Never edit. foundation.test.ts fails if any byte changes.",
+  "sha256": {
+    "analyze.ts": "6bd92258ccc5411b35165e548f5a9886773163f4f3261e5c51856e214e00da4e",
+    "index.ts": "61c201ed1056563456439658411a1bb4b2716fd150aa587f705b2b05e286329c",
+    "lexicon.ts": "2219e2d1857c36c0a0f0fc9e4ee57e9e05c787d1c2ed7b09c450468ef17ad617",
+    "types.ts": "fe4291df13a381f0b9bf683618a713a5d8a6c324b2e37946aebfc2d9db961054"
+  }
+}
