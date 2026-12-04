@@ -1,6 +1,6 @@
 # Luxe Chat
 
-# [YouTube Demo](https://youtu.be/HLBkvglFsNE)
+[YouTube Demo](https://youtu.be/HLBkvglFsNE)
 
 A restrained communication workspace powered by **Typelex**, a deterministic and explainable affect-analysis engine.
 
