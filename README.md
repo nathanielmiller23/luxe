@@ -8,7 +8,7 @@ Inspired by [Microsoft Comic Chat](https://github.com/microsoft/comic-chat)
 
 > Microsoft Comic Chat is a Microsoft-developed Internet Relay Chat (IRC) chat client released in 1996 that rendered conversations as automatically generated comic strips. Instead of plain text, users communicated through cartoon avatars with messages displayed in speech bubbles inside dynamically composed comic panels. The application used an expert system to determine character placement, gestures, facial expressions, balloon shape, and panel layout in real time. It shipped as part of Internet Explorer 3.0 and was later bundled with Windows 98 and MSN before being discontinued in the early 2000s.
 
-The first thing that led me to work on a chat application was my fond memory of Ryogho Narita's hit series, [Durarara!!](https://en.wikipedia.org/wiki/Durarara!!) (iykyk)
+The first thing that led me to work on a chat application was my fond memory of Ryohgo Narita's hit series, [Durarara!!](https://en.wikipedia.org/wiki/Durarara!!) (iykyk)
 
 
 ## User Interface
