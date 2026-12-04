@@ -72,8 +72,7 @@ to try Typelex, the themes, and the layout.
 ### B. Host it
 
 Hosting has two parts: the chat server goes to Cloudflare Workers, and the app goes to any
-Next.js host (Vercel below, or your own server). The free plans of both are enough for a demo.
-These steps haven't been run from this repository yet. The production build and the server are
+Next.js host (Vercel below, or your own server). The free plans of both are enough for a demo. The production build and the server are
 tested together locally in CI (`npm run e2e:realtime`).
 
 **1. Deploy the chat server to Cloudflare**
